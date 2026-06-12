@@ -68,17 +68,17 @@
 					// },
 					{
 						"name": "Pirate",
-						"text": "Hero cannot look at one of his or her cards (until river).",
+						"text": "Hero cannot look at one of his or her cards until the turn.",
 						"image": "images/handicap_pirate.jpg",
 					},
 					{
 						"name": "Philanthropy",
-						"text": "Hero donates X bb to pot.",
+						"text": "Hero donates X bb to the pot, where X is the number of opponents.",
 						"image": "images/handicap_philanthropy.jpg",
 					},
 					{
 						"name": "Cargo Ship",
-						"text": "Hero must go dark all-in (cap X bb).",
+						"text": "Hero must go dark all-in (cap 20 bb).",
 						"image": "images/handicap_cargo_ship.jpg",
 					},
 					// {
@@ -88,12 +88,12 @@
 					// },
 					// {
 					// 	"name" : "Minesweeper", 
-					// 	"text" : "Every street hero rolls a dice, if 1 is rolled - he or she folds.", 
+					// 	"text" : "Every street hero rolls a dice, if 1 is rolled - he or she folds. This does not apply if hero is already all-in.", 
 					// 	"image" : "images/handicap_minesweeper.jpg",
 					// },
 					{
 						"name": "Flash",
-						"text": "Hero only has X seconds to act.",
+						"text": "Hero has only 5 seconds to act.",
 						"image": "images/handicap_flash.jpg",
 					},
 
@@ -109,6 +109,8 @@
 						"text": "If hero wants to bet or raise, he or she rolls a 6-sided dice and the result determines the sizing (% of the pot rounded up): 1 = 25%, 2 = 50%, 3 = 75%, 4 = 100%, 5 = 150%, 6 = 200%.",
 						"image": "images/handicap_jester_box.jpg",
 					},
+
+					// version 3
 				];
 
 			let bonuses =
@@ -137,22 +139,22 @@
 					},
 					{
 						"name": "Tax",
-						"text": "Each opponent donates X bb to pot.",
+						"text": "Each opponent donates 1 bb to the pot.",
 						"image": "images/bonus_tax.jpg",
 					},
 					{
 						"name": "Button",
-						"text": "Hero always last to act (each street action starts from the player after hero).",
+						"text": "Hero is always last to act (each street action starts from the player after the hero, including preflop).",
 						"image": "images/bonus_button.jpg",
 					},
 					{
 						"name": "Dealer's Choice",
-						"text": "Hero chooses game (texas, omaha, crazy pineapple, shortdeck, razz, 5 card draw, etc.)",
+						"text": "Hero chooses game (texas, omaha, crazy pineapple, shortdeck, razz, etc.)",
 						"image": "images/bonus_dealers_choice.jpg",
 					},
 					// {
 					// 	"name" : "Merge Conflict",
-					// 	"text" : "At the start of each street, hero can swap one of his cards for any of the cards that were just dealt. (once per hand)",
+					// 	"text" : "At the start of each street, hero can swap one of his cards for any of the cards that were just dealt. Can be used once.",
 					// 	"image" : "images/bonus_conflict.jpg"
 					// }
 
@@ -165,7 +167,7 @@
 					},
 					// {
 					// 	"name": "Sonic",
-					// 	"text": "At the end of the hero's action (if he or she closes the action), hero can pay half of the pot (rounded up) and fast forward hand to the showdown (missing steets are dealt).",
+					// 	"text": "At the end of the hero's action (if he or she closes the action), hero can pay half of the pot (rounded up) and fast forward hand to the showdown (missing streets are dealt).",
 					// 	"image": "images/bonus_sonic.jpg",
 					// },
 					// {
@@ -185,8 +187,16 @@
 					// },
 					{
 						"name": "First Aid",
-						"text": "If hero looses all-in and busts this hand, every player contributes to make 50% of min buy-in for his or her next buy-in.",
+						"text": "If hero loses all-in and busts this hand, every player contributes 50% of min buy-in for his next buy-in.",
 						"image": "images/bonus_first_aid.jpg",
+					},
+
+					// version 3
+
+					{
+						"name": "Blowjob for Crack",
+						"text": "Hero can show one card to peek at the next street's card. Can be used only on flop and/or turn (twice for each card).",
+						"image": "images/bonus_strip_dance.jpg",
 					},
 				];
 
@@ -196,7 +206,7 @@
 
 					{
 						"name": "Bomb Pot",
-						"text": "Everybody donates X bb to pot. Deal flop. Play!",
+						"text": "Everybody donates 5 bb to pot. Deal flop. Play!",
 						"image": "images/misc_bomb_pot.jpg",
 					},
 					{
@@ -206,12 +216,12 @@
 					},
 					{
 						"name": "Nut Low",
-						"text": "The worst hand wins. (Each player must attempt to construct best hand among their pocket and community cards, then the worst hand wins)",
+						"text": "The worst hand wins (each player constructs the best hand possible from their pocket and community cards, then the worst hand among those wins).",
 						"image": "images/misc_nut_low.jpg",
 					},
 					// { 
 					// 	"name" : "Cap", 
-					// 	"text" : "Everybody is capped X bb.", 
+					// 	"text" : "Everybody is capped 20 bb.", 
 					// 	"image" : "images/misc_cap.jpg",
 					// },
 
@@ -232,11 +242,11 @@
 						"text": "The river card is dealt face down until the showdown.",
 						"image": "images/misc_x_files.jpg",
 					},
-					// {
-					// 	"name": "New York Exchange",
-					// 	"text": "After each street is dealt, an auction begins for the street re-deal. Anyone can bid for/against the re-deal. The winner pays to the pot and the street is either kept or re-dealt (if no bids, current street stays).",
-					// 	"image": "images/misc_new_york_exchange.jpg",
-					// },
+					{
+						"name": "New York Exchange",
+						"text": "After each street is dealt, an auction begins for the street re-deal. Anyone can bid for/against the re-deal. The winner pays to the pot and the street is either kept or re-dealt (if no bids, current street stays).",
+						"image": "images/misc_new_york_exchange.jpg",
+					},
 					// {
 					// 	"name": "Roulette",
 					// 	"text": "Before dealing each street, players in the hand (in order by their position) guess the next card's color: red of black. Wrong guess pays 25% of the pot rounded up. (Since flop has 3 cards: count the dominant color).",
@@ -256,6 +266,114 @@
 						"name": "Reverse",
 						"text": "River is dealt first, then turn, then flop.",
 						"image": "images/misc_reverse.jpg",
+					},
+
+					// version 3
+
+					{
+						"name": "Olgirdas",
+						"text": "Each player donates X bb to Olgirdas stack. He's a new player who's all-in for the rest of the game until he busts.",
+						"image": "images/misc_olgirdas.jpg",
+					},
+					{
+						"name": "High Stakes",
+						"text": "Blinds increase 5x.",
+						"image": "images/misc_high_stakes.jpg",
+					},
+					{
+						"name": "Democracy",
+						"text": "When the flop is dealt, each player in a hand secretly votes to re-deal the flop (if vote is a tie: result is randomized).",
+						"image": "images/misc_democracy.jpg",
+					},
+					{
+						"name": "Fastforward",
+						"text": "Last betting round is on flop, then turn and river is dealt and showdown is made.",
+						"image": "images/misc_fastforward.jpg",
+					},
+					{
+						"name": "Autobahn",
+						"text": "Instead of playing 3 streets: flop/turn/river, there's is only one street: AUTOBAHN, but made out of 8 cards (each player must use both of their pocket cards to construct best 5 card hand).",
+						"image": "images/misc_autobahn.jpg",
+					},
+					{
+						"name": "Wet Flop",
+						"text": "Flop contains 4 cards.",
+						"image": "images/misc_wet_flop.jpg",
+					},
+					{
+						"name": "Long Cat",
+						"text": "After the river, there's an extra street (new card + betting round).",
+						"image": "images/misc_long_cat.jpg",
+					},
+					{
+						"name": "Short Cat",
+						"text": "There is no river street (no river card, no betting round). Showdown happens after the turn.",
+						"image": "images/misc_short_cat.jpg",
+					},
+					{
+						"name": "Warp Speed",
+						"text": "Each player has only 5 seconds to act.",
+						"image": "images/misc_warp_speed.jpg",
+					},
+					{
+						"name": "Black Pearl",
+						"text": "Players cannot look at one of their cards until the river.",
+						"image": "images/mic_black_perl.jpg",
+					},
+					{
+						"name": "Lemonade Stand",
+						"text": "Each player posts 1bb to the pot.",
+						"image": "images/misc_lemonde_stand.jpg",
+					},
+					{
+						"name": "Clown Circus",
+						"text": "If a player wants to bet or raise, he or she rolls a 6-sided dice and the result determines the sizing (% of the pot rounded up): 1 = 25%, 2 = 50%, 3 = 75%, 4 = 100%, 5 = 150%, 6 = 200%",
+						"image": "images/misc_clown_circus.jpg",
+					},
+					{
+						"name": "Only Fans",
+						"text": "At the beginning of each player's action, he or she may show one card to get the other card re-dealt (discarded card is shown). This can be done only once per player.",
+						"image": "images/misc_only_fans.jpg",
+					},
+					{
+						"name": "Brothel",
+						"text": "Players can show one card to peek at the next street's card. Can be used only on flop and/or turn (twice for each card).",
+						"image": "images/misc_brothel.jpg",
+					},
+					{
+						"name": "Schizophrenia",
+						"text": "Each player is dealt an extra card. At the showdown 1 card is discarded at random.",
+						"image": "images/misc_schizophrenia.jpg",
+					},
+					{
+						"name": "Dominatrix",
+						"text": "Last aggressor becomes button for upcoming streets. If no aggressor was established, normal rules apply.",
+						"image": "images/misc_dominatrix.jpg",
+					},
+					{
+						"name": "Police",
+						"text": "Last aggressor becomes first to act for upcoming streets. If no aggressor was established, normal rules apply.",
+						"image": "images/misc_police.jpg",
+					},
+					{
+						"name": "Cargo Port",
+						"text": "Players can only fold or go all-in. Everyone is capped at 50 bb.",
+						"image": "images/misc_cargo_port.jpg",
+					},
+					{
+						"name": "Texas Hold'em",
+						"text": "",
+						"image": "images/misc_texas_holdem.jpg",
+					},
+					{
+						"name": "Pot Limit Omaha",
+						"text": "",
+						"image": "images/misc_pot_limit_omaha.jpg",
+					},
+					{
+						"name": "Crazy Pineapple",
+						"text": "",
+						"image": "images/misc_crazy_pineapple.jpg",
 					},
 				];
 
@@ -380,7 +498,7 @@
 				return split(args[i].substr("weights=".length), [',', ';'])
 					.map(function (item) { return parseFloat(item, 10); });
 			}
-			return [55.0, 25.0, 20.0];
+			return [0, 0, 100];
 		}
 
 		randomize();
