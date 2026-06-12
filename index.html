@@ -501,6 +501,14 @@
 			return [0, 0, 100];
 		}
 
+		// randomize on space/enter
+		document.addEventListener('keydown', function(event) {
+			if (event.code === 'Space' || event.code === 'Enter' || event.code === 'NumpadEnter') {
+				randomize();
+				event.preventDefault(); // stop the browser from scrolling down on space (the default spacebar behavior)
+			}
+		});
+
 		randomize();
 	</script>
 	<div id="main" />
