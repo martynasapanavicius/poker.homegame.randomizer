@@ -9,12 +9,22 @@
 		:root {
 			--bg: #dfe3e8;
 			--card-bg: #ffffff;
+			--surface: #f4f6f9;
 			--text: #182026;
 			--muted: #5c6b7a;
 			--border: #d0d7de;
 			--accent: #3b82f6;
 			--accent-soft: #eff6ff;
 			--accent-text: #1d4ed8;
+			--handicap: #dc2626;
+			--handicap-soft: #fef2f2;
+			--handicap-text: #b91c1c;
+			--bonus: #16a34a;
+			--bonus-soft: #f0fdf4;
+			--bonus-text: #15803d;
+			--misc: #2563eb;
+			--misc-soft: #eff6ff;
+			--misc-text: #1d4ed8;
 			--btn-bg: #1e293b;
 			--btn-hover: #0f172a;
 			--btn-text: #ffffff;
@@ -35,6 +45,10 @@
 			-webkit-font-smoothing: antialiased;
 		}
 
+		body.modal-open {
+			overflow: hidden;
+		}
+
 		.app {
 			max-width: 960px;
 			min-height: 100vh;
@@ -46,14 +60,21 @@
 			gap: clamp(10px, 1.8vh, 18px);
 		}
 
+		.top-bar {
+			display: flex;
+			align-items: stretch;
+			gap: clamp(8px, 1.5vw, 12px);
+		}
+
 		#buttonRefresh {
+			flex: 1 1 auto;
 			display: block;
-			width: 100%;
+			min-width: 0;
 			padding: clamp(14px, 2.2vh, 22px) 20px;
-			border: none;
+			border: 2px solid #9aa3b0;
 			border-radius: 14px;
-			background-color: var(--btn-bg);
-			color: var(--btn-text);
+			background-color: #d6dae0;
+			color: var(--text);
 			font-family: inherit;
 			font-size: clamp(1.25rem, 3.2vw, 2rem);
 			font-weight: 700;
@@ -62,21 +83,62 @@
 			touch-action: manipulation;
 			user-select: none;
 			-webkit-tap-highlight-color: transparent;
-			box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
-			transition: background-color 0.15s ease, transform 0.08s ease;
+			box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
+			transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
 		}
 
 		#buttonRefresh:hover {
-			background-color: var(--btn-hover);
+			background-color: #c8cdd6;
+			border-color: #848f9e;
 		}
 
 		#buttonRefresh:active {
+			background-color: #bcc2cc;
 			transform: scale(0.985);
 		}
 
-		#buttonRefresh:focus-visible {
+		#buttonRefresh:focus-visible,
+		#buttonSettings:focus-visible,
+		.btn-secondary:focus-visible,
+		.btn-primary:focus-visible,
+		.tab-btn:focus-visible,
+		.icon-btn:focus-visible {
 			outline: 3px solid var(--accent);
-			outline-offset: 3px;
+			outline-offset: 2px;
+		}
+
+		#buttonSettings {
+			flex: 0 0 auto;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: clamp(56px, 8vw, 72px);
+			padding: 0;
+			border: 2px solid #aeb6c2;
+			border-radius: 14px;
+			background-color: #e9ecf0;
+			color: var(--text);
+			cursor: pointer;
+			touch-action: manipulation;
+			user-select: none;
+			-webkit-tap-highlight-color: transparent;
+			box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
+			transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+		}
+
+		#buttonSettings:hover {
+			background-color: #dce1e8;
+			border-color: #8f99a8;
+		}
+
+		#buttonSettings:active {
+			transform: scale(0.97);
+		}
+
+		#buttonSettings svg {
+			width: 26px;
+			height: 26px;
+			flex-shrink: 0;
 		}
 
 		.card {
@@ -94,21 +156,27 @@
 		}
 
 		.card[data-group="handicap"] {
-			--accent: #dc2626;
-			--accent-soft: #fef2f2;
-			--accent-text: #b91c1c;
+			--accent: var(--handicap);
+			--accent-soft: var(--handicap-soft);
+			--accent-text: var(--handicap-text);
 		}
 
 		.card[data-group="bonus"] {
-			--accent: #16a34a;
-			--accent-soft: #f0fdf4;
-			--accent-text: #15803d;
+			--accent: var(--bonus);
+			--accent-soft: var(--bonus-soft);
+			--accent-text: var(--bonus-text);
 		}
 
 		.card[data-group="misc"] {
-			--accent: #2563eb;
-			--accent-soft: #eff6ff;
-			--accent-text: #1d4ed8;
+			--accent: var(--misc);
+			--accent-soft: var(--misc-soft);
+			--accent-text: var(--misc-text);
+		}
+
+		.card[data-group="empty"] {
+			--accent: #64748b;
+			--accent-soft: #f1f5f9;
+			--accent-text: #475569;
 		}
 
 		.card.is-rolling {
@@ -157,28 +225,13 @@
 			display: flex;
 			flex-direction: column;
 			align-items: center;
-			gap: 6px;
 			min-width: 0;
 			max-width: 100%;
 		}
 
-		.category-tag {
-			display: inline-flex;
-			align-items: center;
-			gap: 6px;
-			padding: 4px 12px;
-			border-radius: 999px;
-			background-color: var(--accent-soft);
-			color: var(--accent-text);
-			font-size: clamp(0.75rem, 1.5vw, 0.9rem);
-			font-weight: 700;
-			text-transform: uppercase;
-			letter-spacing: 0.06em;
-		}
-
 		.power-name {
 			margin: 0;
-			font-size: clamp(1.75rem, 5vw, 2.85rem);
+			font-size: clamp(1.85rem, 5.2vw, 3.15rem);
 			font-weight: 700;
 			line-height: 1.15;
 			overflow-wrap: anywhere;
@@ -239,6 +292,10 @@
 			justify-content: center;
 		}
 
+		.power-image-wrap[hidden] {
+			display: none;
+		}
+
 		.power-image {
 			display: block;
 			max-width: 100%;
@@ -293,17 +350,629 @@
 				max-height: 52dvh;
 			}
 		}
+
+		/* Settings Modal */
+		.modal-backdrop {
+			position: fixed;
+			inset: 0;
+			z-index: 100;
+			background-color: rgba(15, 23, 42, 0.55);
+			backdrop-filter: blur(2px);
+			display: flex;
+			align-items: flex-end;
+			justify-content: center;
+			padding: 0;
+		}
+
+		.modal-backdrop[hidden] {
+			display: none;
+		}
+
+		@media (min-width: 640px) {
+			.modal-backdrop {
+				align-items: center;
+				padding: 20px;
+			}
+		}
+
+		.modal-panel {
+			width: 100%;
+			max-width: 680px;
+			max-height: 92dvh;
+			background-color: var(--card-bg);
+			border-radius: 18px 18px 0 0;
+			box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+			display: flex;
+			flex-direction: column;
+			overflow: hidden;
+		}
+
+		@media (min-width: 640px) {
+			.modal-panel {
+				max-height: 86dvh;
+				border-radius: 16px;
+			}
+		}
+
+		.modal-header {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			padding: 14px 18px;
+			border-bottom: 1px solid var(--border);
+		}
+
+		.modal-title {
+			margin: 0;
+			font-size: 1.15rem;
+			font-weight: 700;
+		}
+
+		.icon-btn {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 36px;
+			height: 36px;
+			border: 1px solid var(--border);
+			border-radius: 10px;
+			background-color: var(--card-bg);
+			color: var(--text);
+			font-size: 1.1rem;
+			line-height: 1;
+			cursor: pointer;
+			touch-action: manipulation;
+		}
+
+		.icon-btn:hover {
+			background-color: var(--surface);
+		}
+
+		.modal-tabs {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 6px;
+			padding: 10px 18px;
+			background-color: var(--surface);
+			border-bottom: 1px solid var(--border);
+		}
+
+		.tab-btn {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 8px;
+			padding: 10px 12px;
+			border: 1px solid transparent;
+			border-radius: 10px;
+			background: transparent;
+			color: var(--muted);
+			font-family: inherit;
+			font-size: 0.9rem;
+			font-weight: 700;
+			cursor: pointer;
+			touch-action: manipulation;
+			transition: background-color 0.15s ease, color 0.15s ease;
+		}
+
+		.tab-btn:hover {
+			color: var(--text);
+		}
+
+		.tab-btn[aria-selected="true"] {
+			background-color: var(--card-bg);
+			color: var(--text);
+			border-color: var(--border);
+			box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+		}
+
+		.tab-pill {
+			display: inline-flex;
+			align-items: center;
+			padding: 2px 7px;
+			border-radius: 999px;
+			background-color: var(--surface);
+			color: var(--muted);
+			font-size: 0.72rem;
+			font-weight: 700;
+		}
+
+		.tab-btn[aria-selected="true"] .tab-pill {
+			background-color: #e2e8f0;
+			color: var(--text);
+		}
+
+		.modal-body {
+			flex: 1 1 auto;
+			overflow-y: auto;
+			padding: 16px 18px;
+			-webkit-overflow-scrolling: touch;
+		}
+
+		.tab-panel[hidden] {
+			display: none;
+		}
+
+		.settings-section {
+			margin-bottom: 22px;
+		}
+
+		.settings-section:last-child {
+			margin-bottom: 0;
+		}
+
+		.section-head {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+			gap: 8px;
+			margin-bottom: 10px;
+		}
+
+		.section-title {
+			margin: 0;
+			font-size: 0.92rem;
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: 0.05em;
+			color: var(--muted);
+		}
+
+		.input-row {
+			display: flex;
+			gap: 8px;
+		}
+
+		.text-input {
+			flex: 1 1 auto;
+			min-width: 0;
+			padding: 10px 12px;
+			border: 1px solid var(--border);
+			border-radius: 10px;
+			font-family: inherit;
+			font-size: 0.95rem;
+			color: var(--text);
+			background-color: var(--card-bg);
+		}
+
+		.text-input:focus {
+			outline: 2px solid var(--accent);
+			outline-offset: 1px;
+			border-color: var(--accent);
+		}
+
+		.btn-primary,
+		.btn-secondary {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 6px;
+			padding: 10px 16px;
+			border-radius: 10px;
+			font-family: inherit;
+			font-size: 0.9rem;
+			font-weight: 700;
+			cursor: pointer;
+			touch-action: manipulation;
+			white-space: nowrap;
+			transition: background-color 0.15s ease, opacity 0.15s ease;
+		}
+
+		.btn-primary {
+			border: none;
+			background-color: var(--btn-bg);
+			color: var(--btn-text);
+		}
+
+		.btn-primary:hover {
+			background-color: var(--btn-hover);
+		}
+
+		.btn-secondary {
+			border: 1px solid var(--border);
+			background-color: var(--card-bg);
+			color: var(--text);
+		}
+
+		.btn-secondary:hover {
+			background-color: var(--surface);
+		}
+
+		.btn-secondary:disabled {
+			opacity: 0.45;
+			cursor: default;
+		}
+
+		.btn-sm {
+			padding: 5px 10px;
+			font-size: 0.78rem;
+			border-radius: 8px;
+		}
+
+		.player-chips {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px;
+			margin-top: 10px;
+		}
+
+		.player-chip {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			padding: 6px 8px 6px 12px;
+			border-radius: 999px;
+			background-color: var(--surface);
+			border: 1px solid var(--border);
+			font-size: 0.88rem;
+			font-weight: 600;
+			max-width: 100%;
+		}
+
+		.player-chip-name {
+			overflow-wrap: anywhere;
+		}
+
+		.chip-remove {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 22px;
+			height: 22px;
+			border: none;
+			border-radius: 999px;
+			background-color: #e2e8f0;
+			color: var(--text);
+			font-size: 0.85rem;
+			line-height: 1;
+			cursor: pointer;
+			touch-action: manipulation;
+			flex-shrink: 0;
+		}
+
+		.chip-remove:hover {
+			background-color: #cbd5e1;
+		}
+
+		.helper-text {
+			margin: 8px 0 0;
+			font-size: 0.8rem;
+			color: var(--muted);
+			line-height: 1.4;
+		}
+
+		.helper-warning {
+			margin: 8px 0 0;
+			padding: 8px 10px;
+			border-radius: 8px;
+			background-color: #fffbeb;
+			border: 1px solid #fcd34d;
+			color: #92400e;
+			font-size: 0.8rem;
+			line-height: 1.35;
+		}
+
+		.helper-warning[hidden] {
+			display: none;
+		}
+
+		.weights-list {
+			display: flex;
+			flex-direction: column;
+			gap: 10px;
+		}
+
+		.weight-row {
+			padding: 12px;
+			border: 1px solid var(--border);
+			border-radius: 12px;
+			background-color: var(--surface);
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
+		}
+
+		.weight-row-top {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 10px;
+		}
+
+		.weight-label {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			font-size: 0.92rem;
+			font-weight: 700;
+		}
+
+		.weight-pct {
+			font-size: 0.82rem;
+			font-weight: 700;
+			color: var(--muted);
+		}
+
+		.weight-pct.is-warn {
+			color: #b45309;
+		}
+
+		.weight-controls {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+		}
+
+		.weight-slider {
+			flex: 1 1 auto;
+			min-width: 0;
+			accent-color: var(--btn-bg);
+			cursor: pointer;
+		}
+
+		.weight-row[data-group="handicap"] .weight-slider {
+			accent-color: var(--handicap);
+		}
+
+		.weight-row[data-group="bonus"] .weight-slider {
+			accent-color: var(--bonus);
+		}
+
+		.weight-row[data-group="misc"] .weight-slider {
+			accent-color: var(--misc);
+		}
+
+		.weight-number {
+			width: 76px;
+			padding: 7px 8px;
+			border: 1px solid var(--border);
+			border-radius: 8px;
+			font-family: inherit;
+			font-size: 0.92rem;
+			font-weight: 700;
+			text-align: right;
+			background-color: var(--card-bg);
+			color: var(--text);
+		}
+
+		.preset-row {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 6px;
+			margin-top: 10px;
+		}
+
+		/* Items Tab */
+		.items-toolbar {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 8px;
+			margin-bottom: 14px;
+		}
+
+		.items-toolbar .text-input {
+			min-width: 160px;
+		}
+
+		.items-group {
+			margin-bottom: 18px;
+		}
+
+		.items-group:last-child {
+			margin-bottom: 0;
+		}
+
+		.items-group[hidden] {
+			display: none;
+		}
+
+		.items-group-header {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 8px;
+			margin-bottom: 8px;
+			padding-bottom: 6px;
+			border-bottom: 2px solid var(--border);
+		}
+
+		.items-group[data-group="handicap"] .items-group-header {
+			border-bottom-color: var(--handicap);
+		}
+
+		.items-group[data-group="bonus"] .items-group-header {
+			border-bottom-color: var(--bonus);
+		}
+
+		.items-group[data-group="misc"] .items-group-header {
+			border-bottom-color: var(--misc);
+		}
+
+		.items-group-title {
+			margin: 0;
+			font-size: 0.92rem;
+			font-weight: 700;
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+		}
+
+		.items-group-count {
+			font-size: 0.78rem;
+			font-weight: 700;
+			color: var(--muted);
+		}
+
+		.items-group-actions {
+			display: inline-flex;
+			gap: 6px;
+		}
+
+		.items-list {
+			display: flex;
+			flex-direction: column;
+			gap: 6px;
+		}
+
+		.item-toggle-row {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			padding: 10px 12px;
+			border: 1px solid var(--border);
+			border-radius: 10px;
+			background-color: var(--card-bg);
+			cursor: pointer;
+			touch-action: manipulation;
+			transition: background-color 0.12s ease, opacity 0.12s ease;
+		}
+
+		.item-toggle-row:hover {
+			background-color: var(--surface);
+		}
+
+		.item-toggle-row.is-disabled {
+			background-color: #f8fafc;
+			opacity: 0.65;
+		}
+
+		.item-toggle-row[hidden] {
+			display: none;
+		}
+
+		.item-thumb {
+			width: 56px;
+			height: 42px;
+			object-fit: cover;
+			border-radius: 6px;
+			flex-shrink: 0;
+			background-color: var(--surface);
+			border: 1px solid var(--border);
+		}
+
+		.item-toggle-row.is-disabled .item-thumb {
+			filter: grayscale(60%);
+		}
+
+		.item-info {
+			min-width: 0;
+			flex: 1 1 auto;
+		}
+
+		.item-name {
+			font-size: 0.9rem;
+			font-weight: 700;
+			color: var(--text);
+		}
+
+		.item-desc {
+			margin-top: 2px;
+			font-size: 0.76rem;
+			color: var(--muted);
+			line-height: 1.35;
+		}
+
+		.switch {
+			position: relative;
+			display: inline-block;
+			width: 46px;
+			height: 26px;
+			flex-shrink: 0;
+		}
+
+		.switch input {
+			position: absolute;
+			opacity: 0;
+			width: 100%;
+			height: 100%;
+			margin: 0;
+			cursor: pointer;
+		}
+
+		.switch-track {
+			position: absolute;
+			inset: 0;
+			border-radius: 999px;
+			background-color: #cbd5e1;
+			transition: background-color 0.16s ease;
+		}
+
+		.switch-track::after {
+			content: "";
+			position: absolute;
+			top: 3px;
+			left: 3px;
+			width: 20px;
+			height: 20px;
+			border-radius: 50%;
+			background-color: #ffffff;
+			box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+			transition: transform 0.16s ease;
+		}
+
+		.switch input:checked + .switch-track {
+			background-color: #16a34a;
+		}
+
+		.switch input:checked + .switch-track::after {
+			transform: translateX(20px);
+		}
+
+		.switch input:focus-visible + .switch-track {
+			outline: 3px solid var(--accent);
+			outline-offset: 2px;
+		}
+
+		.empty-filter-msg {
+			text-align: center;
+			padding: 20px 10px;
+			color: var(--muted);
+			font-size: 0.88rem;
+		}
+
+		.empty-filter-msg[hidden] {
+			display: none;
+		}
+
+		.modal-footer {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+			gap: 10px;
+			padding: 12px 18px;
+			border-top: 1px solid var(--border);
+			background-color: var(--surface);
+		}
+
+		.footer-actions {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			margin-left: auto;
+		}
 	</style>
 </head>
 
 <body>
 	<main class="app">
-		<button id="buttonRefresh" type="button">Randomize</button>
+		<div class="top-bar">
+			<button id="buttonRefresh" type="button">Randomize</button>
+			<button id="buttonSettings" type="button" aria-label="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsModal" title="Settings">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<circle cx="12" cy="12" r="3"></circle>
+					<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+				</svg>
+			</button>
+		</div>
 
 		<section id="resultCard" class="card" aria-live="polite">
 			<div id="cardHeader" class="card-header">
 				<div class="power-title-group">
-					<span id="categoryTag" class="category-tag"></span>
 					<h1 id="powerName" class="power-name"></h1>
 				</div>
 				<div id="playerBlock" class="player-block" hidden>
@@ -314,7 +983,7 @@
 
 			<p id="powerText" class="power-text" hidden></p>
 
-			<div class="power-image-wrap">
+			<div id="powerImageWrap" class="power-image-wrap">
 				<img id="powerImage" class="power-image" alt="" />
 			</div>
 		</section>
@@ -325,49 +994,123 @@
 		</footer>
 	</main>
 
+	<div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+		<div class="modal-panel">
+			<div class="modal-header">
+				<h2 id="settingsTitle" class="modal-title">Game Settings</h2>
+				<button id="buttonCloseSettings" class="icon-btn" type="button" aria-label="Close settings">&times;</button>
+			</div>
+
+			<div class="modal-tabs" role="tablist" aria-label="Settings sections">
+				<button id="tabGame" class="tab-btn" type="button" role="tab" aria-selected="true" aria-controls="panelGame">
+					<span>Players &amp; Weights</span>
+				</button>
+				<button id="tabItems" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panelItems">
+					<span>Items</span>
+					<span id="tabItemsCount" class="tab-pill"></span>
+				</button>
+			</div>
+
+			<div class="modal-body">
+				<div id="panelGame" class="tab-panel" role="tabpanel" aria-labelledby="tabGame">
+					<div class="settings-section">
+						<div class="section-head">
+							<h3 class="section-title">Players</h3>
+							<button id="buttonClearPlayers" class="btn-secondary btn-sm" type="button">Clear all</button>
+						</div>
+						<form id="addPlayerForm" class="input-row">
+							<input id="playerInput" class="text-input" type="text" placeholder="Add player (or paste Alice; Bob)" autocomplete="off" />
+							<button class="btn-primary" type="submit">Add</button>
+						</form>
+						<div id="playerChips" class="player-chips"></div>
+						<p id="playersEmptyHint" class="helper-text">No players added yet. Add players for Handicaps and Bonuses.</p>
+					</div>
+
+					<div class="settings-section">
+						<div class="section-head">
+							<h3 class="section-title">Randomization Weights</h3>
+						</div>
+						<div id="weightsList" class="weights-list"></div>
+						<div class="preset-row">
+							<button class="btn-secondary btn-sm" type="button" data-preset="55,25,20">Balanced (55 / 25 / 20)</button>
+							<button class="btn-secondary btn-sm" type="button" data-preset="33,33,34">Equal (33 / 33 / 34)</button>
+							<button class="btn-secondary btn-sm" type="button" data-preset="0,0,100">Table Only (0 / 0 / 100)</button>
+						</div>
+						<p id="weightsWarning" class="helper-warning" hidden></p>
+					</div>
+				</div>
+
+				<div id="panelItems" class="tab-panel" role="tabpanel" aria-labelledby="tabItems" hidden>
+					<div class="items-toolbar">
+						<input id="itemFilterInput" class="text-input" type="search" placeholder="Filter items..." autocomplete="off" />
+						<button id="buttonEnableAllItems" class="btn-secondary btn-sm" type="button">Enable All</button>
+					</div>
+					<div id="itemsContainer"></div>
+					<p id="emptyFilterMsg" class="empty-filter-msg" hidden>No items match your filter.</p>
+				</div>
+			</div>
+
+			<div class="modal-footer">
+				<button id="buttonCopyUrl" class="btn-secondary" type="button">Copy Share URL</button>
+				<div class="footer-actions">
+					<button id="buttonDoneSettings" class="btn-primary" type="button">Done</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
 	<script>
 		(function () {
 			"use strict";
 
+			// Stable IDs (h*, b*, m*) ensure URLs with ?off=... never break if items are reordered or uncommented.
 			const HANDICAPS = [
 				// version 1
 
 				{
+					id: "h1",
 					name: "Call Station",
 					text: "Hero can only fold, check or call.",
 					image: "images/handicap_call_station.jpg",
 				},
 				// {
+				// 	id: "h8",
 				// 	name: "Slut",
 				// 	text: "Hero plays with one card face up.",
 				// 	image: "images/handicap_slut.jpg",
 				// },
 				{
+					id: "h2",
 					name: "Pirate",
 					text: "Hero cannot look at one of his or her cards until the turn.",
 					image: "images/handicap_pirate.jpg",
 				},
 				{
+					id: "h3",
 					name: "Philanthropy",
 					text: "Hero donates X bb to the pot, where X is the number of opponents.",
 					image: "images/handicap_philanthropy.jpg",
 				},
 				{
+					id: "h4",
 					name: "Cargo Ship",
 					text: "Hero must go dark all-in (cap 20 bb).",
 					image: "images/handicap_cargo_ship.jpg",
 				},
 				// {
+				// 	id: "h9",
 				// 	name: "Gambler",
 				// 	text: "Hero must (re)straddle bet. If not possible, hero posts equal amount.",
 				// 	image: "images/handicap_gambler.jpg",
 				// },
 				// {
+				// 	id: "h10",
 				// 	name: "Minesweeper",
 				// 	text: "Every street hero rolls a dice, if 1 is rolled - he or she folds. This does not apply if hero is already all-in.",
 				// 	image: "images/handicap_minesweeper.jpg",
 				// },
 				{
+					id: "h5",
 					name: "Flash",
 					text: "Hero has only 5 seconds to act.",
 					image: "images/handicap_flash.jpg",
@@ -376,11 +1119,13 @@
 				// version 2
 
 				{
+					id: "h6",
 					name: "My Precious",
 					text: "Hero is being dealt AA face up and becomes a call station (can only fold, check or call).",
 					image: "images/handicap_my_precious.jpg",
 				},
 				{
+					id: "h7",
 					name: "Jester Box",
 					text: "If hero wants to bet or raise, he or she rolls a 6-sided dice and the result determines the sizing (% of the pot rounded up): 1 = 25%, 2 = 50%, 3 = 75%, 4 = 100%, 5 = 150%, 6 = 200%.",
 					image: "images/handicap_jester_box.jpg",
@@ -393,41 +1138,49 @@
 				// version 1
 
 				{
+					id: "b1",
 					name: "Deja Vu",
 					text: "Hero can ask to re-deal one street (flop, turn or river).",
 					image: "images/bonus_deja_vu.jpg",
 				},
 				{
+					id: "b2",
 					name: "Research",
 					text: "At the beginning of the hand hero can ask to re-deal one pocket card (discarded card is shown).",
 					image: "images/bonus_research.jpg",
 				},
 				{
+					id: "b3",
 					name: "Mulligan",
 					text: "At the beginning of hero's action he or she can ask to be dealt a new hand (discarded hand is shown). Can be used once.",
 					image: "images/bonus_mulligan.jpg",
 				},
 				{
+					id: "b4",
 					name: "Marathon",
 					text: "Hero can ask to play 6th street (new card + new betting round).",
 					image: "images/bonus_marathon.jpg",
 				},
 				{
+					id: "b5",
 					name: "Tax",
 					text: "Each opponent donates 1 bb to the pot.",
 					image: "images/bonus_tax.jpg",
 				},
 				{
+					id: "b6",
 					name: "Button",
 					text: "Hero is always last to act (each street action starts from the player after the hero, including preflop).",
 					image: "images/bonus_button.jpg",
 				},
 				{
+					id: "b7",
 					name: "Dealer's Choice",
 					text: "Hero chooses game (texas, omaha, crazy pineapple, shortdeck, razz, etc.)",
 					image: "images/bonus_dealers_choice.jpg",
 				},
 				// {
+				// 	id: "b11",
 				// 	name: "Merge Conflict",
 				// 	text: "At the start of each street, hero can swap one of his cards for any of the cards that were just dealt. Can be used once.",
 				// 	image: "images/bonus_conflict.jpg",
@@ -436,31 +1189,37 @@
 				// version 2
 
 				{
+					id: "b8",
 					name: "Escort",
 					text: "Before dealing hands, hero can ask to be dealt any one specific card (hero plays with it open face for the rest of the hand).",
 					image: "images/bonus_escort.jpg",
 				},
 				// {
+				// 	id: "b12",
 				// 	name: "Sonic",
 				// 	text: "At the end of the hero's action (if he or she closes the action), hero can pay half of the pot (rounded up) and fast forward hand to the showdown (missing streets are dealt).",
 				// 	image: "images/bonus_sonic.jpg",
 				// },
 				// {
+				// 	id: "b13",
 				// 	name: "Strip Dance",
 				// 	text: "On the flop or the turn (before any action) hero can open one of his cards face up to skip the betting round and go to the next street. (This can be used twice per hand, leaving hero with both cards face up).",
 				// 	image: "images/bonus_strip_dance.jpg",
 				// },
 				// {
+				// 	id: "b14",
 				// 	name: "Blackjack 'Hit Me!'",
 				// 	text: "At the beginning of each street (except preflop) hero can pay half of the pot (rounded up) to recycle any one card in his hand (discarded card is shown).",
 				// 	image: "images/bonus_blackjack_hit_me.jpg",
 				// },
 				// {
+				// 	id: "b15",
 				// 	name: "Nostradamus",
 				// 	text: "At the beginning of the hero's action during the flop or turn, he or she can pay half of the pot (rounded up) to peek at the next street's card.",
 				// 	image: "images/bonus_nostradamus.jpg",
 				// },
 				{
+					id: "b9",
 					name: "First Aid",
 					text: "If hero loses all-in and busts this hand, every player contributes 50% of min buy-in for his next buy-in.",
 					image: "images/bonus_first_aid.jpg",
@@ -469,6 +1228,7 @@
 				// version 3
 
 				{
+					id: "b10",
 					name: "Blowjob for Crack",
 					text: "Hero can show one card to peek at the next street's card. Can be used only on flop and/or turn (twice for each card).",
 					image: "images/bonus_strip_dance.jpg",
@@ -479,21 +1239,25 @@
 				// version 1
 
 				{
+					id: "m1",
 					name: "Bomb Pot",
 					text: "Everybody donates 5 bb to pot. Deal flop. Play!",
 					image: "images/misc_bomb_pot.jpg",
 				},
 				{
+					id: "m2",
 					name: "Big Mac",
 					text: "Play two boards. Each board pays half the pot.",
 					image: "images/misc_big_mac.jpg",
 				},
 				{
+					id: "m3",
 					name: "Nut Low",
 					text: "The worst hand wins (each player constructs the best hand possible from their pocket and community cards, then the worst hand among those wins).",
 					image: "images/misc_nut_low.jpg",
 				},
 				// {
+				// 	id: "m31",
 				// 	name: "Cap",
 				// 	text: "Everybody is capped 20 bb.",
 				// 	image: "images/misc_cap.jpg",
@@ -502,41 +1266,49 @@
 				// version 2
 
 				{
+					id: "m4",
 					name: "Red Lights District",
 					text: "Everyone is dealt one card face up.",
 					image: "images/misc_red_lights_district.jpg",
 				},
 				{
+					id: "m5",
 					name: "Potter",
 					text: "Forced pot limit: every bet or raise has to be pot size.",
 					image: "images/misc_potter.jpg",
 				},
 				{
+					id: "m6",
 					name: "X-Files",
 					text: "The river card is dealt face down until the showdown.",
 					image: "images/misc_x_files.jpg",
 				},
 				{
+					id: "m7",
 					name: "New York Exchange",
 					text: "After each street is dealt, an auction begins for the street re-deal. Anyone can bid for/against the re-deal. The winner pays to the pot and the street is either kept or re-dealt (if no bids, current street stays).",
 					image: "images/misc_new_york_exchange.jpg",
 				},
 				// {
+				// 	id: "m32",
 				// 	name: "Roulette",
 				// 	text: "Before dealing each street, players in the hand (in order by their position) guess the next card's color: red or black. Wrong guess pays 25% of the pot rounded up. (Since flop has 3 cards: count the dominant color).",
 				// 	image: "images/misc_roulette.jpg",
 				// },
 				// {
+				// 	id: "m33",
 				// 	name: "Future Investment",
 				// 	text: "25% of the pot (rounded up) goes to the next hand.",
 				// 	image: "images/misc_future_investment.jpg",
 				// },
 				{
+					id: "m8",
 					name: "Flip",
 					text: "Everybody goes dark all-in (cap 20bb).",
 					image: "images/misc_flip.jpg",
 				},
 				{
+					id: "m9",
 					name: "Reverse",
 					text: "River is dealt first, then turn, then flop.",
 					image: "images/misc_reverse.jpg",
@@ -545,106 +1317,127 @@
 				// version 3
 
 				{
+					id: "m10",
 					name: "Olgirdas",
 					text: "Each player donates X bb to Olgirdas's stack. He's a new player who's all-in for the rest of the game until he busts.",
 					image: "images/misc_olgirdas.jpg",
 				},
 				{
+					id: "m11",
 					name: "High Stakes",
 					text: "Blinds increase 5x.",
 					image: "images/misc_high_stakes.jpg",
 				},
 				{
+					id: "m12",
 					name: "Democracy",
 					text: "When the flop is dealt, each player in a hand secretly votes to re-deal the flop (if vote is a tie: result is randomized).",
 					image: "images/misc_democracy.jpg",
 				},
 				{
+					id: "m13",
 					name: "Fastforward",
 					text: "Last betting round is on flop, then turn and river are dealt and showdown is made.",
 					image: "images/misc_fastforward.jpg",
 				},
 				{
+					id: "m14",
 					name: "Autobahn",
 					text: "Instead of playing 3 streets: flop/turn/river, there's only one street: AUTOBAHN, but made out of 8 cards (each player must use both of their pocket cards to construct best 5 card hand).",
 					image: "images/misc_autobahn.jpg",
 				},
 				{
+					id: "m15",
 					name: "Wet Flop",
 					text: "Flop contains 4 cards.",
 					image: "images/misc_wet_flop.jpg",
 				},
 				{
+					id: "m16",
 					name: "Long Cat",
 					text: "After the river, there's an extra street (new card + betting round).",
 					image: "images/misc_long_cat.jpg",
 				},
 				{
+					id: "m17",
 					name: "Short Cat",
 					text: "There is no river street (no river card, no betting round). Showdown happens after the turn.",
 					image: "images/misc_short_cat.jpg",
 				},
 				{
+					id: "m18",
 					name: "Warp Speed",
 					text: "Each player has only 5 seconds to act.",
 					image: "images/misc_warp_speed.jpg",
 				},
 				{
+					id: "m19",
 					name: "Black Pearl",
 					text: "Players cannot look at one of their cards until the river.",
 					image: "images/mic_black_perl.jpg",
 				},
 				{
+					id: "m20",
 					name: "Lemonade Stand",
 					text: "Each player posts 1bb to the pot.",
 					image: "images/misc_lemonde_stand.jpg",
 				},
 				{
+					id: "m21",
 					name: "Clown Circus",
 					text: "If a player wants to bet or raise, he or she rolls a 6-sided dice and the result determines the sizing (% of the pot rounded up): 1 = 25%, 2 = 50%, 3 = 75%, 4 = 100%, 5 = 150%, 6 = 200%.",
 					image: "images/misc_clown_circus.jpg",
 				},
 				{
+					id: "m22",
 					name: "Only Fans",
 					text: "At the beginning of each player's action, he or she may show one card to get the other card re-dealt (discarded card is shown). This can be done only once per player.",
 					image: "images/misc_only_fans.jpg",
 				},
 				{
+					id: "m23",
 					name: "Brothel",
 					text: "Players can show one card to peek at the next street's card. Can be used only on flop and/or turn (twice for each card).",
 					image: "images/misc_brothel.jpg",
 				},
 				{
+					id: "m24",
 					name: "Schizophrenia",
 					text: "Each player is dealt an extra card. At the showdown 1 card is discarded at random.",
 					image: "images/misc_schizophrenia.jpg",
 				},
 				{
+					id: "m25",
 					name: "Dominatrix",
 					text: "Last aggressor becomes button for upcoming streets. If no aggressor was established, normal rules apply.",
 					image: "images/misc_dominatrix.jpg",
 				},
 				{
+					id: "m26",
 					name: "Police",
 					text: "Last aggressor becomes first to act for upcoming streets. If no aggressor was established, normal rules apply.",
 					image: "images/misc_police.jpg",
 				},
 				{
+					id: "m27",
 					name: "Cargo Port",
 					text: "Players can only fold or go all-in. Everyone is capped at 50 bb.",
 					image: "images/misc_cargo_port.jpg",
 				},
 				{
+					id: "m28",
 					name: "Texas Hold'em",
 					text: "",
 					image: "images/misc_texas_holdem.jpg",
 				},
 				{
+					id: "m29",
 					name: "Pot Limit Omaha",
 					text: "",
 					image: "images/misc_pot_limit_omaha.jpg",
 				},
 				{
+					id: "m30",
 					name: "Crazy Pineapple",
 					text: "",
 					image: "images/misc_crazy_pineapple.jpg",
@@ -652,28 +1445,73 @@
 			];
 
 			const POWER_GROUPS = [
-				{ key: "handicap", label: "Handicap", icon: "\u267F", hasPlayer: true, items: HANDICAPS },
-				{ key: "bonus", label: "Bonus", icon: "\uD83D\uDE80", hasPlayer: true, items: BONUSES },
-				{ key: "misc", label: "Table Rule", icon: "\uD83C\uDFB2", hasPlayer: false, items: MISCS },
+				{ key: "handicap", label: "Handicap", plural: "Handicaps", icon: "\u267F", hasPlayer: true, items: HANDICAPS },
+				{ key: "bonus", label: "Bonus", plural: "Bonuses", icon: "\uD83D\uDE80", hasPlayer: true, items: BONUSES },
+				{ key: "misc", label: "Table Rule", plural: "Table Rules", icon: "\uD83C\uDFB2", hasPlayer: false, items: MISCS },
 			];
+
+			const ALL_ITEM_IDS = [];
+			const VALID_ITEM_ID_SET = new Set();
+			POWER_GROUPS.forEach(function (group) {
+				group.items.forEach(function (item) {
+					ALL_ITEM_IDS.push(item.id);
+					VALID_ITEM_ID_SET.add(item.id);
+				});
+			});
 
 			const DEFAULT_WEIGHTS = [0, 0, 100];
 			const DEFAULT_PLAYERS = ["NO_PLAYERS"];
+			const MANAGED_PARAMS = new Set(["weights", "players", "off"]);
 
 			const els = {
 				buttonRefresh: document.getElementById("buttonRefresh"),
+				buttonSettings: document.getElementById("buttonSettings"),
 				resultCard: document.getElementById("resultCard"),
 				cardHeader: document.getElementById("cardHeader"),
-				categoryTag: document.getElementById("categoryTag"),
 				powerName: document.getElementById("powerName"),
 				playerBlock: document.getElementById("playerBlock"),
 				playerName: document.getElementById("playerName"),
 				powerText: document.getElementById("powerText"),
+				powerImageWrap: document.getElementById("powerImageWrap"),
 				powerImage: document.getElementById("powerImage"),
 				metaArgs: document.getElementById("metaArgs"),
+
+				settingsModal: document.getElementById("settingsModal"),
+				buttonCloseSettings: document.getElementById("buttonCloseSettings"),
+				buttonDoneSettings: document.getElementById("buttonDoneSettings"),
+				buttonCopyUrl: document.getElementById("buttonCopyUrl"),
+				tabGame: document.getElementById("tabGame"),
+				tabItems: document.getElementById("tabItems"),
+				tabItemsCount: document.getElementById("tabItemsCount"),
+				panelGame: document.getElementById("panelGame"),
+				panelItems: document.getElementById("panelItems"),
+
+				addPlayerForm: document.getElementById("addPlayerForm"),
+				playerInput: document.getElementById("playerInput"),
+				playerChips: document.getElementById("playerChips"),
+				playersEmptyHint: document.getElementById("playersEmptyHint"),
+				buttonClearPlayers: document.getElementById("buttonClearPlayers"),
+				weightsList: document.getElementById("weightsList"),
+				weightsWarning: document.getElementById("weightsWarning"),
+
+				itemFilterInput: document.getElementById("itemFilterInput"),
+				buttonEnableAllItems: document.getElementById("buttonEnableAllItems"),
+				itemsContainer: document.getElementById("itemsContainer"),
+				emptyFilterMsg: document.getElementById("emptyFilterMsg"),
+			};
+
+			const state = {
+				players: [],
+				weights: DEFAULT_WEIGHTS.slice(),
+				disabledIds: new Set(),
 			};
 
 			let rollCount = 0;
+			let isEmptyResult = false;
+			let copyResetTimer = null;
+			let weightRows = [];
+			let itemControls = [];
+			let groupSections = [];
 
 			function safeDecodeURIComponent(str) {
 				try {
@@ -681,6 +1519,11 @@
 				} catch (e) {
 					return str;
 				}
+			}
+
+			function getHtmlPreviewBase(search) {
+				const match = search.match(/^\?(https?:\/\/[^?&]+)/i);
+				return match ? match[1] : null;
 			}
 
 			// Split on both '?' and '&' so htmlpreview.github.io/?https://.../index.html?weights=... URLs work.
@@ -695,6 +1538,22 @@
 				return null;
 			}
 
+			function getExtraQueryParts(search) {
+				const previewBase = getHtmlPreviewBase(search);
+				const parts = search.split(/[?&]/).filter(Boolean);
+				return parts.filter(function (part) {
+					if (previewBase && part === previewBase) {
+						return false;
+					}
+					const eqIndex = part.indexOf("=");
+					if (eqIndex < 0) {
+						return true;
+					}
+					const key = part.slice(0, eqIndex).toLowerCase();
+					return !MANAGED_PARAMS.has(key);
+				});
+			}
+
 			function splitParamList(raw) {
 				return raw
 					.split(/[,;]|%3B|%2C/i)
@@ -702,50 +1561,143 @@
 					.filter(Boolean);
 			}
 
-			function getPlayers() {
+			function parsePlayersFromUrl() {
 				const raw = getQueryParam("players");
 				if (raw === null) {
-					return DEFAULT_PLAYERS.slice();
+					return [];
 				}
-				const players = splitParamList(raw);
-				return players.length > 0 ? players : DEFAULT_PLAYERS.slice();
+				return splitParamList(raw);
 			}
 
-			function getWeights(groups) {
+			function parseWeightsFromUrl(groupCount) {
 				const raw = getQueryParam("weights");
 				if (raw === null) {
-					return DEFAULT_WEIGHTS.slice(0, groups.length);
+					return DEFAULT_WEIGHTS.slice(0, groupCount);
 				}
 
-				const parsed = splitParamList(raw)
-					.map(function (item) { return Number(item); });
-
-				const weights = new Array(groups.length).fill(0);
-				for (let i = 0; i < Math.min(parsed.length, groups.length); i++) {
+				const parsed = splitParamList(raw).map(function (item) { return Number(item); });
+				const weights = new Array(groupCount).fill(0);
+				for (let i = 0; i < Math.min(parsed.length, groupCount); i++) {
 					const val = parsed[i];
 					weights[i] = (Number.isFinite(val) && val > 0) ? val : 0;
 				}
 
 				const total = weights.reduce(function (sum, w) { return sum + w; }, 0);
 				if (total <= 0) {
-					return DEFAULT_WEIGHTS.slice(0, groups.length);
+					return DEFAULT_WEIGHTS.slice(0, groupCount);
 				}
 				return weights;
+			}
+
+			function parseDisabledFromUrl() {
+				const disabled = new Set();
+				const raw = getQueryParam("off");
+				if (raw === null) {
+					return disabled;
+				}
+				const tokens = splitParamList(raw);
+				for (let i = 0; i < tokens.length; i++) {
+					const id = tokens[i].toLowerCase();
+					if (VALID_ITEM_ID_SET.has(id)) {
+						disabled.add(id);
+					}
+				}
+				return disabled;
+			}
+
+			function isDefaultWeights(weights) {
+				if (weights.length !== DEFAULT_WEIGHTS.length) {
+					return false;
+				}
+				for (let i = 0; i < DEFAULT_WEIGHTS.length; i++) {
+					if (weights[i] !== DEFAULT_WEIGHTS[i]) {
+						return false;
+					}
+				}
+				return true;
+			}
+
+			function formatWeightValue(w) {
+				if (!Number.isFinite(w) || w <= 0) {
+					return "0";
+				}
+				return String(Math.round(w * 100) / 100);
+			}
+
+			function buildSearchFromState() {
+				const previewBase = getHtmlPreviewBase(window.location.search);
+				const queryParts = getExtraQueryParts(window.location.search);
+
+				if (!isDefaultWeights(state.weights)) {
+					queryParts.push("weights=" + state.weights.map(formatWeightValue).join(";"));
+				}
+
+				if (state.players.length > 0) {
+					queryParts.push("players=" + state.players.map(encodeURIComponent).join(";"));
+				}
+
+				if (state.disabledIds.size > 0) {
+					const orderedOff = ALL_ITEM_IDS.filter(function (id) {
+						return state.disabledIds.has(id);
+					});
+					if (orderedOff.length > 0) {
+						queryParts.push("off=" + orderedOff.join(";"));
+					}
+				}
+
+				if (previewBase) {
+					return queryParts.length > 0
+						? "?" + previewBase + "?" + queryParts.join("&")
+						: "?" + previewBase;
+				}
+				return queryParts.length > 0 ? "?" + queryParts.join("&") : "";
+			}
+
+			function getShareableUrl() {
+				const base = window.location.href.replace(/[?#].*$/, "");
+				return base + buildSearchFromState() + window.location.hash;
+			}
+
+			function syncUrlToState() {
+				const search = buildSearchFromState();
+				try {
+					window.history.replaceState(null, "", window.location.pathname + search + window.location.hash);
+				} catch (e) {
+					// Ignore if browser restricts replaceState (e.g. strict sandboxed file:// context).
+				}
+				updateMetaFooter();
+			}
+
+			function getEffectivePlayers() {
+				return state.players.length > 0 ? state.players : DEFAULT_PLAYERS;
+			}
+
+			function getActiveItemsForGroup(group) {
+				return group.items.filter(function (item) {
+					return !state.disabledIds.has(item.id);
+				});
+			}
+
+			function getEffectiveWeights() {
+				const raw = state.weights;
+				const sum = raw.reduce(function (acc, w) { return acc + (Number.isFinite(w) && w > 0 ? w : 0); }, 0);
+				const baseWeights = sum > 0 ? raw : DEFAULT_WEIGHTS;
+				return POWER_GROUPS.map(function (group, idx) {
+					const active = getActiveItemsForGroup(group);
+					if (active.length === 0) {
+						return 0;
+					}
+					const w = baseWeights[idx];
+					return (Number.isFinite(w) && w > 0) ? w : 0;
+				});
 			}
 
 			function getRandomItem(items) {
 				return items[Math.floor(Math.random() * items.length)];
 			}
 
-			function getRandomGroupIndex(weights, groups) {
-				const effectiveWeights = groups.map(function (group, idx) {
-					if (!group || !group.items || group.items.length === 0) {
-						return 0;
-					}
-					const w = weights[idx];
-					return (Number.isFinite(w) && w > 0) ? w : 0;
-				});
-
+			function getRandomGroupIndex() {
+				const effectiveWeights = getEffectiveWeights();
 				let weightsSum = 0;
 				let lastPositiveIndex = -1;
 				for (let i = 0; i < effectiveWeights.length; i++) {
@@ -756,7 +1708,9 @@
 				}
 
 				if (weightsSum <= 0) {
-					return groups.findIndex(function (g) { return g && g.items && g.items.length > 0; });
+					return POWER_GROUPS.findIndex(function (g) {
+						return getActiveItemsForGroup(g).length > 0;
+					});
 				}
 
 				const target = Math.random() * weightsSum;
@@ -774,24 +1728,56 @@
 				return lastPositiveIndex;
 			}
 
+			function updateMetaFooter() {
+				const players = getEffectivePlayers();
+				const displayWeights = state.weights.map(formatWeightValue);
+				let summary =
+					"Roll #" + rollCount +
+					" | players=[" + players.join(", ") + "]" +
+					" | weights=[" + displayWeights.join(", ") + "]";
+				if (state.disabledIds.size > 0) {
+					summary += " | off=" + state.disabledIds.size + "/" + ALL_ITEM_IDS.length;
+				}
+				els.metaArgs.textContent = summary;
+			}
+
+			function triggerCardAnimation() {
+				els.resultCard.classList.remove("is-rolling");
+				void els.resultCard.offsetWidth;
+				els.resultCard.classList.add("is-rolling");
+			}
+
 			function randomize() {
-				const weights = getWeights(POWER_GROUPS);
-				const players = getPlayers();
-				const groupIndex = getRandomGroupIndex(weights, POWER_GROUPS);
+				const groupIndex = getRandomGroupIndex();
 				if (groupIndex < 0) {
+					isEmptyResult = true;
+					els.resultCard.dataset.group = "empty";
+					els.powerName.textContent = "No Enabled Items";
+					els.cardHeader.classList.remove("has-player");
+					els.playerName.textContent = "";
+					els.playerBlock.hidden = true;
+					els.powerText.textContent = "All items are currently disabled. Open Settings to enable at least one item.";
+					els.powerText.hidden = false;
+					els.powerImageWrap.hidden = true;
+					els.powerImage.removeAttribute("src");
+					els.powerImage.alt = "";
+					updateMetaFooter();
+					triggerCardAnimation();
 					return;
 				}
 
+				isEmptyResult = false;
 				const group = POWER_GROUPS[groupIndex];
-				const power = getRandomItem(group.items);
+				const activeItems = getActiveItemsForGroup(group);
+				const power = getRandomItem(activeItems);
+				const players = getEffectivePlayers();
 				const player = group.hasPlayer ? getRandomItem(players) : "";
 				rollCount += 1;
 
 				console.log("#" + rollCount, group.label, "->", power.name, player ? "(" + player + ")" : "");
 
 				els.resultCard.dataset.group = group.key;
-				els.categoryTag.textContent = group.icon + " " + group.label;
-				els.powerName.textContent = power.name;
+				els.powerName.textContent = group.icon + "\u00A0" + power.name;
 
 				if (group.hasPlayer) {
 					els.cardHeader.classList.add("has-player");
@@ -811,39 +1797,529 @@
 					els.powerText.hidden = true;
 				}
 
+				els.powerImageWrap.hidden = false;
 				els.powerImage.src = power.image;
 				els.powerImage.alt = power.name;
 
-				els.metaArgs.textContent =
-					"Roll #" + rollCount +
-					" | players=[" + players.join(", ") + "]" +
-					" | weights=[" + weights.join(", ") + "]";
-
-				// Brief visual feedback even if the exact same card rolls twice in a row.
-				els.resultCard.classList.remove("is-rolling");
-				void els.resultCard.offsetWidth;
-				els.resultCard.classList.add("is-rolling");
+				updateMetaFooter();
+				triggerCardAnimation();
 			}
 
+			/* ---------- Settings UI ---------- */
+
+			function isModalOpen() {
+				return !els.settingsModal.hidden;
+			}
+
+			function setActiveTab(tabName) {
+				const isGame = tabName === "game";
+				els.tabGame.setAttribute("aria-selected", String(isGame));
+				els.tabItems.setAttribute("aria-selected", String(!isGame));
+				els.panelGame.hidden = !isGame;
+				els.panelItems.hidden = isGame;
+			}
+
+			function renderPlayerChips() {
+				els.playerChips.textContent = "";
+				const hasPlayers = state.players.length > 0;
+				els.playersEmptyHint.hidden = hasPlayers;
+				els.buttonClearPlayers.disabled = !hasPlayers;
+
+				state.players.forEach(function (name, index) {
+					const chip = document.createElement("span");
+					chip.className = "player-chip";
+
+					const label = document.createElement("span");
+					label.className = "player-chip-name";
+					label.textContent = name;
+
+					const removeBtn = document.createElement("button");
+					removeBtn.className = "chip-remove";
+					removeBtn.type = "button";
+					removeBtn.textContent = "\u00D7";
+					removeBtn.setAttribute("aria-label", "Remove " + name);
+					removeBtn.addEventListener("click", function () {
+						state.players.splice(index, 1);
+						renderPlayerChips();
+						syncUrlToState();
+					});
+
+					chip.appendChild(label);
+					chip.appendChild(removeBtn);
+					els.playerChips.appendChild(chip);
+				});
+			}
+
+			function buildWeightControls() {
+				els.weightsList.textContent = "";
+				weightRows = POWER_GROUPS.map(function (group, idx) {
+					const row = document.createElement("div");
+					row.className = "weight-row";
+					row.dataset.group = group.key;
+
+					const top = document.createElement("div");
+					top.className = "weight-row-top";
+
+					const label = document.createElement("label");
+					label.className = "weight-label";
+					label.htmlFor = "weightNumber-" + group.key;
+					label.textContent = group.icon + " " + group.plural;
+
+					const pct = document.createElement("span");
+					pct.className = "weight-pct";
+
+					top.appendChild(label);
+					top.appendChild(pct);
+
+					const controls = document.createElement("div");
+					controls.className = "weight-controls";
+
+					const slider = document.createElement("input");
+					slider.className = "weight-slider";
+					slider.type = "range";
+					slider.min = "0";
+					slider.max = "100";
+					slider.step = "1";
+					slider.setAttribute("aria-label", group.plural + " weight slider");
+
+					const num = document.createElement("input");
+					num.id = "weightNumber-" + group.key;
+					num.className = "weight-number";
+					num.type = "number";
+					num.min = "0";
+					num.step = "any";
+					num.inputMode = "decimal";
+
+					slider.addEventListener("input", function () {
+						const val = Number(slider.value);
+						state.weights[idx] = Number.isFinite(val) && val >= 0 ? val : 0;
+						num.value = formatWeightValue(state.weights[idx]);
+						updateWeightReadouts();
+						syncUrlToState();
+					});
+
+					num.addEventListener("input", function () {
+						if (num.value.trim() === "") {
+							state.weights[idx] = 0;
+						} else {
+							const val = Number(num.value);
+							state.weights[idx] = Number.isFinite(val) && val > 0 ? val : 0;
+						}
+						slider.value = String(Math.min(100, state.weights[idx]));
+						updateWeightReadouts();
+						syncUrlToState();
+					});
+
+					num.addEventListener("blur", function () {
+						num.value = formatWeightValue(state.weights[idx]);
+					});
+
+					controls.appendChild(slider);
+					controls.appendChild(num);
+
+					row.appendChild(top);
+					row.appendChild(controls);
+					els.weightsList.appendChild(row);
+
+					return { group: group, slider: slider, num: num, pct: pct };
+				});
+			}
+
+			function updateWeightReadouts() {
+				const rawSum = state.weights.reduce(function (acc, w) {
+					return acc + (Number.isFinite(w) && w > 0 ? w : 0);
+				}, 0);
+				const effective = getEffectiveWeights();
+				const effectiveSum = effective.reduce(function (acc, w) { return acc + w; }, 0);
+				const totalEnabled = ALL_ITEM_IDS.length - state.disabledIds.size;
+
+				let disabledWeightedGroups = [];
+
+				weightRows.forEach(function (entry, idx) {
+					const activeCount = getActiveItemsForGroup(entry.group).length;
+					if (document.activeElement !== entry.num) {
+						entry.num.value = formatWeightValue(state.weights[idx]);
+					}
+					entry.slider.value = String(Math.min(100, state.weights[idx]));
+
+					if (activeCount === 0) {
+						entry.pct.textContent = "0% (all items off)";
+						entry.pct.classList.add("is-warn");
+						if (state.weights[idx] > 0) {
+							disabledWeightedGroups.push(entry.group.plural);
+						}
+					} else if (effectiveSum > 0) {
+						const pctVal = Math.round((effective[idx] / effectiveSum) * 100);
+						entry.pct.textContent = pctVal + "%";
+						entry.pct.classList.remove("is-warn");
+					} else {
+						entry.pct.textContent = "0%";
+						entry.pct.classList.remove("is-warn");
+					}
+				});
+
+				if (totalEnabled === 0) {
+					els.weightsWarning.textContent = "All items are disabled in the Items tab. Enable at least one item to roll.";
+					els.weightsWarning.hidden = false;
+				} else if (rawSum <= 0) {
+					els.weightsWarning.textContent = "All weights are 0 \u2014 rolling will fall back to Table Rules (or the first enabled category).";
+					els.weightsWarning.hidden = false;
+				} else if (disabledWeightedGroups.length > 0) {
+					els.weightsWarning.textContent =
+						disabledWeightedGroups.join(" & ") + " have 0 enabled items, so their weight is redistributed to active categories.";
+					els.weightsWarning.hidden = false;
+				} else {
+					els.weightsWarning.hidden = true;
+				}
+			}
+
+			function buildItemsList() {
+				els.itemsContainer.textContent = "";
+				itemControls = [];
+				groupSections = [];
+
+				POWER_GROUPS.forEach(function (group) {
+					const section = document.createElement("div");
+					section.className = "items-group";
+					section.dataset.group = group.key;
+
+					const header = document.createElement("div");
+					header.className = "items-group-header";
+
+					const title = document.createElement("h3");
+					title.className = "items-group-title";
+					const titleText = document.createElement("span");
+					titleText.textContent = group.icon + " " + group.plural;
+					const countSpan = document.createElement("span");
+					countSpan.className = "items-group-count";
+					title.appendChild(titleText);
+					title.appendChild(countSpan);
+
+					const actions = document.createElement("div");
+					actions.className = "items-group-actions";
+
+					const btnAll = document.createElement("button");
+					btnAll.className = "btn-secondary btn-sm";
+					btnAll.type = "button";
+					btnAll.textContent = "All";
+					btnAll.addEventListener("click", function () {
+						group.items.forEach(function (item) {
+							state.disabledIds.delete(item.id);
+						});
+						onItemsChanged();
+					});
+
+					const btnNone = document.createElement("button");
+					btnNone.className = "btn-secondary btn-sm";
+					btnNone.type = "button";
+					btnNone.textContent = "None";
+					btnNone.addEventListener("click", function () {
+						group.items.forEach(function (item) {
+							state.disabledIds.add(item.id);
+						});
+						onItemsChanged();
+					});
+
+					actions.appendChild(btnAll);
+					actions.appendChild(btnNone);
+
+					header.appendChild(title);
+					header.appendChild(actions);
+
+					const list = document.createElement("div");
+					list.className = "items-list";
+
+					const groupItemControls = [];
+					group.items.forEach(function (item) {
+						const row = document.createElement("label");
+						row.className = "item-toggle-row";
+
+						const thumb = document.createElement("img");
+						thumb.className = "item-thumb";
+						thumb.src = item.image;
+						thumb.alt = "";
+						thumb.loading = "lazy";
+						thumb.decoding = "async";
+
+						const info = document.createElement("div");
+						info.className = "item-info";
+
+						const nameEl = document.createElement("div");
+						nameEl.className = "item-name";
+						nameEl.textContent = item.name;
+						info.appendChild(nameEl);
+
+						if (item.text) {
+							const descEl = document.createElement("div");
+							descEl.className = "item-desc";
+							descEl.textContent = item.text;
+							info.appendChild(descEl);
+						}
+
+						const switchWrap = document.createElement("span");
+						switchWrap.className = "switch";
+
+						const checkbox = document.createElement("input");
+						checkbox.type = "checkbox";
+						checkbox.checked = !state.disabledIds.has(item.id);
+						checkbox.setAttribute("aria-label", "Toggle " + item.name);
+
+						const track = document.createElement("span");
+						track.className = "switch-track";
+
+						checkbox.addEventListener("change", function () {
+							if (checkbox.checked) {
+								state.disabledIds.delete(item.id);
+							} else {
+								state.disabledIds.add(item.id);
+							}
+							onItemsChanged();
+						});
+
+						switchWrap.appendChild(checkbox);
+						switchWrap.appendChild(track);
+
+						row.appendChild(thumb);
+						row.appendChild(info);
+						row.appendChild(switchWrap);
+						list.appendChild(row);
+
+						const entry = {
+							item: item,
+							group: group,
+							row: row,
+							checkbox: checkbox,
+							searchText: (item.name + " " + item.text + " " + group.label + " " + group.plural).toLowerCase(),
+						};
+						itemControls.push(entry);
+						groupItemControls.push(entry);
+					});
+
+					section.appendChild(header);
+					section.appendChild(list);
+					els.itemsContainer.appendChild(section);
+
+					groupSections.push({
+						group: group,
+						section: section,
+						countSpan: countSpan,
+						btnAll: btnAll,
+						btnNone: btnNone,
+						controls: groupItemControls,
+					});
+				});
+			}
+
+			function updateItemsUi() {
+				const totalEnabled = ALL_ITEM_IDS.length - state.disabledIds.size;
+				els.tabItemsCount.textContent = totalEnabled + "/" + ALL_ITEM_IDS.length;
+				els.buttonEnableAllItems.disabled = state.disabledIds.size === 0;
+
+				itemControls.forEach(function (entry) {
+					const enabled = !state.disabledIds.has(entry.item.id);
+					entry.checkbox.checked = enabled;
+					entry.row.classList.toggle("is-disabled", !enabled);
+				});
+
+				groupSections.forEach(function (sec) {
+					const enabledCount = getActiveItemsForGroup(sec.group).length;
+					const totalCount = sec.group.items.length;
+					sec.countSpan.textContent = "(" + enabledCount + "/" + totalCount + ")";
+					sec.btnAll.disabled = enabledCount === totalCount;
+					sec.btnNone.disabled = enabledCount === 0;
+				});
+			}
+
+			function applyItemFilter() {
+				const query = els.itemFilterInput.value.trim().toLowerCase();
+				let visibleCount = 0;
+
+				groupSections.forEach(function (sec) {
+					let groupVisible = 0;
+					sec.controls.forEach(function (entry) {
+						const matches = !query || entry.searchText.includes(query);
+						entry.row.hidden = !matches;
+						if (matches) {
+							groupVisible += 1;
+							visibleCount += 1;
+						}
+					});
+					sec.section.hidden = groupVisible === 0;
+				});
+
+				els.emptyFilterMsg.hidden = visibleCount > 0;
+			}
+
+			function onItemsChanged() {
+				updateItemsUi();
+				updateWeightReadouts();
+				syncUrlToState();
+			}
+
+			function openSettings() {
+				renderPlayerChips();
+				updateWeightReadouts();
+				updateItemsUi();
+				applyItemFilter();
+				els.settingsModal.hidden = false;
+				document.body.classList.add("modal-open");
+				els.buttonSettings.setAttribute("aria-expanded", "true");
+				els.buttonCloseSettings.focus();
+			}
+
+			function closeSettings() {
+				if (!isModalOpen()) {
+					return;
+				}
+				els.settingsModal.hidden = true;
+				document.body.classList.remove("modal-open");
+				els.buttonSettings.setAttribute("aria-expanded", "false");
+
+				// If card was showing the "No Enabled Items" state and items are now enabled (or vice versa), refresh.
+				const totalEnabled = ALL_ITEM_IDS.length - state.disabledIds.size;
+				if ((isEmptyResult && totalEnabled > 0) || (!isEmptyResult && totalEnabled === 0)) {
+					randomize();
+				}
+				els.buttonRefresh.focus();
+			}
+
+			function copyShareUrl() {
+				const url = getShareableUrl();
+				const markCopied = function (success) {
+					els.buttonCopyUrl.textContent = success ? "Copied!" : "Copy failed";
+					clearTimeout(copyResetTimer);
+					copyResetTimer = setTimeout(function () {
+						els.buttonCopyUrl.textContent = "Copy Share URL";
+					}, 1600);
+				};
+
+				if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+					navigator.clipboard.writeText(url).then(
+						function () { markCopied(true); },
+						function () { markCopied(fallbackCopyText(url)); }
+					);
+				} else {
+					markCopied(fallbackCopyText(url));
+				}
+			}
+
+			function fallbackCopyText(text) {
+				try {
+					const textarea = document.createElement("textarea");
+					textarea.value = text;
+					textarea.setAttribute("readonly", "");
+					textarea.style.position = "fixed";
+					textarea.style.opacity = "0";
+					document.body.appendChild(textarea);
+					textarea.select();
+					const ok = document.execCommand("copy");
+					document.body.removeChild(textarea);
+					return ok;
+				} catch (e) {
+					return false;
+				}
+			}
+
+			/* ---------- Event Wiring ---------- */
+
 			els.buttonRefresh.addEventListener("click", randomize);
+			els.buttonSettings.addEventListener("click", openSettings);
+			els.buttonCloseSettings.addEventListener("click", closeSettings);
+			els.buttonDoneSettings.addEventListener("click", closeSettings);
+			els.buttonCopyUrl.addEventListener("click", copyShareUrl);
+
+			els.settingsModal.addEventListener("click", function (event) {
+				if (event.target === els.settingsModal) {
+					closeSettings();
+				}
+			});
+
+			els.tabGame.addEventListener("click", function () { setActiveTab("game"); });
+			els.tabItems.addEventListener("click", function () { setActiveTab("items"); });
+
+			els.addPlayerForm.addEventListener("submit", function (event) {
+				event.preventDefault();
+				const entries = els.playerInput.value
+					.split(/[,;]/)
+					.map(function (s) { return s.trim(); })
+					.filter(Boolean);
+				if (entries.length === 0) {
+					return;
+				}
+				entries.forEach(function (name) {
+					state.players.push(name);
+				});
+				els.playerInput.value = "";
+				renderPlayerChips();
+				syncUrlToState();
+				els.playerInput.focus();
+			});
+
+			els.buttonClearPlayers.addEventListener("click", function () {
+				state.players = [];
+				renderPlayerChips();
+				syncUrlToState();
+			});
+
+			els.panelGame.querySelectorAll("[data-preset]").forEach(function (btn) {
+				btn.addEventListener("click", function () {
+					const vals = btn.dataset.preset.split(",").map(Number);
+					state.weights = vals.slice(0, POWER_GROUPS.length);
+					updateWeightReadouts();
+					syncUrlToState();
+				});
+			});
+
+			els.itemFilterInput.addEventListener("input", applyItemFilter);
+
+			els.buttonEnableAllItems.addEventListener("click", function () {
+				state.disabledIds.clear();
+				onItemsChanged();
+			});
 
 			document.addEventListener("keydown", function (event) {
+				if (isModalOpen()) {
+					if (event.code === "Escape") {
+						event.preventDefault();
+						closeSettings();
+					}
+					return;
+				}
+
 				if (event.ctrlKey || event.altKey || event.metaKey) {
 					return;
 				}
+
+				const tag = event.target && event.target.tagName ? event.target.tagName.toUpperCase() : "";
+				if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") {
+					return;
+				}
+
 				if (event.code === "Space" || event.code === "Enter" || event.code === "NumpadEnter") {
 					if (event.repeat) {
 						event.preventDefault();
 						return;
 					}
 					// A focused button natively fires click on Space/Enter; avoid double-triggering.
-					if (event.target === els.buttonRefresh) {
+					if (event.target === els.buttonRefresh || event.target === els.buttonSettings) {
 						return;
 					}
 					event.preventDefault();
 					randomize();
 				}
 			});
+
+			/* ---------- Init ---------- */
+
+			state.players = parsePlayersFromUrl();
+			state.weights = parseWeightsFromUrl(POWER_GROUPS.length);
+			state.disabledIds = parseDisabledFromUrl();
+
+			buildWeightControls();
+			buildItemsList();
+			renderPlayerChips();
+			updateWeightReadouts();
+			updateItemsUi();
 
 			randomize();
 		})();
