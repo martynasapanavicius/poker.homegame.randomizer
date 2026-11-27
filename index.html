@@ -1,518 +1,853 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 	<title>Poker Home Game SPECIAL</title>
 	<style>
+		:root {
+			--bg: #dfe3e8;
+			--card-bg: #ffffff;
+			--text: #182026;
+			--muted: #5c6b7a;
+			--border: #d0d7de;
+			--accent: #3b82f6;
+			--accent-soft: #eff6ff;
+			--accent-text: #1d4ed8;
+			--btn-bg: #1e293b;
+			--btn-hover: #0f172a;
+			--btn-text: #ffffff;
+			--shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		html,
 		body {
-			background-color: #cccccc;
-			font-family: "Verdana", Times, serif;
+			margin: 0;
+			padding: 0;
+			background-color: var(--bg);
+			color: var(--text);
+			font-family: "Verdana", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+			-webkit-font-smoothing: antialiased;
+		}
+
+		.app {
+			max-width: 960px;
+			min-height: 100vh;
+			min-height: 100dvh;
+			margin: 0 auto;
+			padding: clamp(10px, 1.8vw, 20px);
+			display: flex;
+			flex-direction: column;
+			gap: clamp(10px, 1.8vh, 18px);
 		}
 
 		#buttonRefresh {
 			display: block;
 			width: 100%;
-			height: 200px;
-			font-size: 50px;
+			padding: clamp(14px, 2.2vh, 22px) 20px;
+			border: none;
+			border-radius: 14px;
+			background-color: var(--btn-bg);
+			color: var(--btn-text);
+			font-family: inherit;
+			font-size: clamp(1.25rem, 3.2vw, 2rem);
+			font-weight: 700;
+			letter-spacing: 0.02em;
+			cursor: pointer;
+			touch-action: manipulation;
+			user-select: none;
+			-webkit-tap-highlight-color: transparent;
+			box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+			transition: background-color 0.15s ease, transform 0.08s ease;
 		}
 
-		table {
-			width: 100%;
+		#buttonRefresh:hover {
+			background-color: var(--btn-hover);
 		}
 
-		th,
-		td {
+		#buttonRefresh:active {
+			transform: scale(0.985);
+		}
+
+		#buttonRefresh:focus-visible {
+			outline: 3px solid var(--accent);
+			outline-offset: 3px;
+		}
+
+		.card {
+			flex: 1 0 auto;
+			background-color: var(--card-bg);
+			border-radius: 16px;
+			box-shadow: var(--shadow), inset 0 6px 0 0 var(--accent);
+			padding: clamp(20px, 2.6vw, 32px) clamp(16px, 3vw, 32px) clamp(16px, 2.4vw, 28px);
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			gap: clamp(12px, 2vh, 22px);
 			text-align: center;
 		}
 
-		img {
-			padding: 0;
-			display: block;
-			margin: 0 auto;
-			max-height: 100%;
+		.card[data-group="handicap"] {
+			--accent: #dc2626;
+			--accent-soft: #fef2f2;
+			--accent-text: #b91c1c;
+		}
+
+		.card[data-group="bonus"] {
+			--accent: #16a34a;
+			--accent-soft: #f0fdf4;
+			--accent-text: #15803d;
+		}
+
+		.card[data-group="misc"] {
+			--accent: #2563eb;
+			--accent-soft: #eff6ff;
+			--accent-text: #1d4ed8;
+		}
+
+		.card.is-rolling {
+			animation: cardPop 0.2s ease-out;
+		}
+
+		@keyframes cardPop {
+			0% {
+				opacity: 0.55;
+				transform: scale(0.985);
+			}
+
+			100% {
+				opacity: 1;
+				transform: scale(1);
+			}
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			.card.is-rolling {
+				animation: none;
+			}
+		}
+
+		.card-header {
+			width: 100%;
+			display: grid;
+			grid-template-columns: 1fr;
+			align-items: center;
+			justify-items: center;
+			gap: clamp(10px, 1.8vh, 18px);
+		}
+
+		.card-header.has-player {
+			grid-template-columns: 1fr;
+		}
+
+		@media (min-width: 640px) {
+			.card-header.has-player {
+				grid-template-columns: 1fr 1fr;
+				gap: 24px;
+			}
+		}
+
+		.power-title-group {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 6px;
+			min-width: 0;
 			max-width: 100%;
+		}
+
+		.category-tag {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			padding: 4px 12px;
+			border-radius: 999px;
+			background-color: var(--accent-soft);
+			color: var(--accent-text);
+			font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: 0.06em;
+		}
+
+		.power-name {
+			margin: 0;
+			font-size: clamp(1.75rem, 5vw, 2.85rem);
+			font-weight: 700;
+			line-height: 1.15;
+			overflow-wrap: anywhere;
+			text-wrap: balance;
+		}
+
+		.player-block {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 4px;
+			padding: clamp(10px, 1.8vw, 16px) clamp(18px, 3vw, 28px);
+			border-radius: 12px;
+			background-color: var(--accent-soft);
+			border: 2px solid var(--accent);
+			min-width: 0;
+			max-width: 100%;
+		}
+
+		.player-block[hidden] {
+			display: none;
+		}
+
+		.player-label {
+			font-size: clamp(0.7rem, 1.4vw, 0.85rem);
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: 0.08em;
+			color: var(--accent-text);
+		}
+
+		.player-name {
+			margin: 0;
+			font-size: clamp(1.5rem, 4.4vw, 2.5rem);
+			font-weight: 700;
+			line-height: 1.15;
+			color: var(--text);
+			overflow-wrap: anywhere;
+		}
+
+		.power-text {
+			margin: 0;
+			max-width: 44ch;
+			font-size: clamp(1.1rem, 2.8vw, 1.75rem);
+			line-height: 1.4;
+			color: #2c3742;
+			text-wrap: pretty;
+		}
+
+		.power-text[hidden] {
+			display: none;
+		}
+
+		.power-image-wrap {
+			width: 100%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+
+		.power-image {
+			display: block;
+			max-width: 100%;
+			max-height: clamp(190px, 40dvh, 420px);
+			width: auto;
+			height: auto;
+			object-fit: contain;
+			border-radius: 10px;
+			box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+		}
+
+		.meta {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+			gap: 6px 16px;
+			padding: 0 4px;
+			font-size: 0.75rem;
+			color: var(--muted);
+			word-break: break-word;
+		}
+
+		.meta-hint {
+			display: none;
+			white-space: nowrap;
+		}
+
+		@media (hover: hover) and (pointer: fine) and (min-width: 640px) {
+			.meta-hint {
+				display: inline;
+			}
+		}
+
+		@media (max-height: 520px) {
+			.app {
+				gap: 8px;
+				padding: 8px 12px;
+			}
+
+			#buttonRefresh {
+				padding: 10px 16px;
+				font-size: 1.15rem;
+			}
+
+			.card {
+				padding: 12px 16px;
+				gap: 10px;
+			}
+
+			.power-image {
+				max-height: 52dvh;
+			}
 		}
 	</style>
 </head>
 
 <body>
+	<main class="app">
+		<button id="buttonRefresh" type="button">Randomize</button>
+
+		<section id="resultCard" class="card" aria-live="polite">
+			<div id="cardHeader" class="card-header">
+				<div class="power-title-group">
+					<span id="categoryTag" class="category-tag"></span>
+					<h1 id="powerName" class="power-name"></h1>
+				</div>
+				<div id="playerBlock" class="player-block" hidden>
+					<span class="player-label">Hero</span>
+					<p id="playerName" class="player-name"></p>
+				</div>
+			</div>
+
+			<p id="powerText" class="power-text" hidden></p>
+
+			<div class="power-image-wrap">
+				<img id="powerImage" class="power-image" alt="" />
+			</div>
+		</section>
+
+		<footer class="meta">
+			<span id="metaArgs"></span>
+			<span class="meta-hint">Press Space or Enter to roll</span>
+		</footer>
+	</main>
+
 	<script>
-		function randomize() {
-			console.clear();
+		(function () {
+			"use strict";
 
-			//let weights = 
-			//[
-			//	55,		// handicap
-			//	25,		// bonus
-			//	20,		// misc
-			//];
-			let weights = getWeights();
+			const HANDICAPS = [
+				// version 1
 
-			//let players = [ "Player0", "Player1", "Player2", "Player3", "Player4", "Player5", ];
-			let players = getPlayers();
+				{
+					name: "Call Station",
+					text: "Hero can only fold, check or call.",
+					image: "images/handicap_call_station.jpg",
+				},
+				// {
+				// 	name: "Slut",
+				// 	text: "Hero plays with one card face up.",
+				// 	image: "images/handicap_slut.jpg",
+				// },
+				{
+					name: "Pirate",
+					text: "Hero cannot look at one of his or her cards until the turn.",
+					image: "images/handicap_pirate.jpg",
+				},
+				{
+					name: "Philanthropy",
+					text: "Hero donates X bb to the pot, where X is the number of opponents.",
+					image: "images/handicap_philanthropy.jpg",
+				},
+				{
+					name: "Cargo Ship",
+					text: "Hero must go dark all-in (cap 20 bb).",
+					image: "images/handicap_cargo_ship.jpg",
+				},
+				// {
+				// 	name: "Gambler",
+				// 	text: "Hero must (re)straddle bet. If not possible, hero posts equal amount.",
+				// 	image: "images/handicap_gambler.jpg",
+				// },
+				// {
+				// 	name: "Minesweeper",
+				// 	text: "Every street hero rolls a dice, if 1 is rolled - he or she folds. This does not apply if hero is already all-in.",
+				// 	image: "images/handicap_minesweeper.jpg",
+				// },
+				{
+					name: "Flash",
+					text: "Hero has only 5 seconds to act.",
+					image: "images/handicap_flash.jpg",
+				},
 
-			let handicaps =
-				[
-					// version 1
+				// version 2
 
-					{
-						"name": "Call Station",
-						"text": "Hero can only fold, check or call.",
-						"image": "images/handicap_call_station.jpg",
-					},
-					// {
-					// 	"name" : "Slut", 
-					// 	"text" : "Hero plays with one card face up.", 
-					// 	"image" : "images/handicap_slut.jpg",
-					// },
-					{
-						"name": "Pirate",
-						"text": "Hero cannot look at one of his or her cards until the turn.",
-						"image": "images/handicap_pirate.jpg",
-					},
-					{
-						"name": "Philanthropy",
-						"text": "Hero donates X bb to the pot, where X is the number of opponents.",
-						"image": "images/handicap_philanthropy.jpg",
-					},
-					{
-						"name": "Cargo Ship",
-						"text": "Hero must go dark all-in (cap 20 bb).",
-						"image": "images/handicap_cargo_ship.jpg",
-					},
-					// {
-					// 	"name" : "Gambler", 
-					// 	"text" : "Hero must (re)straddle bet. If not possible, hero posts equal amount.", 
-					// 	"image" : "images/handicap_gambler.jpg",
-					// },
-					// {
-					// 	"name" : "Minesweeper", 
-					// 	"text" : "Every street hero rolls a dice, if 1 is rolled - he or she folds. This does not apply if hero is already all-in.", 
-					// 	"image" : "images/handicap_minesweeper.jpg",
-					// },
-					{
-						"name": "Flash",
-						"text": "Hero has only 5 seconds to act.",
-						"image": "images/handicap_flash.jpg",
-					},
+				{
+					name: "My Precious",
+					text: "Hero is being dealt AA face up and becomes a call station (can only fold, check or call).",
+					image: "images/handicap_my_precious.jpg",
+				},
+				{
+					name: "Jester Box",
+					text: "If hero wants to bet or raise, he or she rolls a 6-sided dice and the result determines the sizing (% of the pot rounded up): 1 = 25%, 2 = 50%, 3 = 75%, 4 = 100%, 5 = 150%, 6 = 200%.",
+					image: "images/handicap_jester_box.jpg",
+				},
 
-					// version 2
+				// version 3
+			];
 
-					{
-						"name": "My Precious",
-						"text": "Hero is being dealt AA face up and becomes a call station (can only fold, check or call).",
-						"image": "images/handicap_my_precious.jpg",
-					},
-					{
-						"name": "Jester Box",
-						"text": "If hero wants to bet or raise, he or she rolls a 6-sided dice and the result determines the sizing (% of the pot rounded up): 1 = 25%, 2 = 50%, 3 = 75%, 4 = 100%, 5 = 150%, 6 = 200%.",
-						"image": "images/handicap_jester_box.jpg",
-					},
+			const BONUSES = [
+				// version 1
 
-					// version 3
-				];
+				{
+					name: "Deja Vu",
+					text: "Hero can ask to re-deal one street (flop, turn or river).",
+					image: "images/bonus_deja_vu.jpg",
+				},
+				{
+					name: "Research",
+					text: "At the beginning of the hand hero can ask to re-deal one pocket card (discarded card is shown).",
+					image: "images/bonus_research.jpg",
+				},
+				{
+					name: "Mulligan",
+					text: "At the beginning of hero's action he or she can ask to be dealt a new hand (discarded hand is shown). Can be used once.",
+					image: "images/bonus_mulligan.jpg",
+				},
+				{
+					name: "Marathon",
+					text: "Hero can ask to play 6th street (new card + new betting round).",
+					image: "images/bonus_marathon.jpg",
+				},
+				{
+					name: "Tax",
+					text: "Each opponent donates 1 bb to the pot.",
+					image: "images/bonus_tax.jpg",
+				},
+				{
+					name: "Button",
+					text: "Hero is always last to act (each street action starts from the player after the hero, including preflop).",
+					image: "images/bonus_button.jpg",
+				},
+				{
+					name: "Dealer's Choice",
+					text: "Hero chooses game (texas, omaha, crazy pineapple, shortdeck, razz, etc.)",
+					image: "images/bonus_dealers_choice.jpg",
+				},
+				// {
+				// 	name: "Merge Conflict",
+				// 	text: "At the start of each street, hero can swap one of his cards for any of the cards that were just dealt. Can be used once.",
+				// 	image: "images/bonus_conflict.jpg",
+				// },
 
-			let bonuses =
-				[
-					// version 1
+				// version 2
 
-					{
-						"name": "Deja Vu",
-						"text": "Hero can ask to re-deal one street (flop, turn or river).",
-						"image": "images/bonus_deja_vu.jpg",
-					},
-					{
-						"name": "Research",
-						"text": "At the beginning of the hand hero can ask to re-deal one pocket card (discarded card is shown).",
-						"image": "images/bonus_research.jpg",
-					},
-					{
-						"name": "Mulligan",
-						"text": "At the beginning of hero's action he or she can ask to be dealt a new hand (discarded hand is shown). Can be used once.",
-						"image": "images/bonus_mulligan.jpg",
-					},
-					{
-						"name": "Marathon",
-						"text": "Hero can ask to play 6th street (new card + new betting round).",
-						"image": "images/bonus_marathon.jpg",
-					},
-					{
-						"name": "Tax",
-						"text": "Each opponent donates 1 bb to the pot.",
-						"image": "images/bonus_tax.jpg",
-					},
-					{
-						"name": "Button",
-						"text": "Hero is always last to act (each street action starts from the player after the hero, including preflop).",
-						"image": "images/bonus_button.jpg",
-					},
-					{
-						"name": "Dealer's Choice",
-						"text": "Hero chooses game (texas, omaha, crazy pineapple, shortdeck, razz, etc.)",
-						"image": "images/bonus_dealers_choice.jpg",
-					},
-					// {
-					// 	"name" : "Merge Conflict",
-					// 	"text" : "At the start of each street, hero can swap one of his cards for any of the cards that were just dealt. Can be used once.",
-					// 	"image" : "images/bonus_conflict.jpg"
-					// }
+				{
+					name: "Escort",
+					text: "Before dealing hands, hero can ask to be dealt any one specific card (hero plays with it open face for the rest of the hand).",
+					image: "images/bonus_escort.jpg",
+				},
+				// {
+				// 	name: "Sonic",
+				// 	text: "At the end of the hero's action (if he or she closes the action), hero can pay half of the pot (rounded up) and fast forward hand to the showdown (missing streets are dealt).",
+				// 	image: "images/bonus_sonic.jpg",
+				// },
+				// {
+				// 	name: "Strip Dance",
+				// 	text: "On the flop or the turn (before any action) hero can open one of his cards face up to skip the betting round and go to the next street. (This can be used twice per hand, leaving hero with both cards face up).",
+				// 	image: "images/bonus_strip_dance.jpg",
+				// },
+				// {
+				// 	name: "Blackjack 'Hit Me!'",
+				// 	text: "At the beginning of each street (except preflop) hero can pay half of the pot (rounded up) to recycle any one card in his hand (discarded card is shown).",
+				// 	image: "images/bonus_blackjack_hit_me.jpg",
+				// },
+				// {
+				// 	name: "Nostradamus",
+				// 	text: "At the beginning of the hero's action during the flop or turn, he or she can pay half of the pot (rounded up) to peek at the next street's card.",
+				// 	image: "images/bonus_nostradamus.jpg",
+				// },
+				{
+					name: "First Aid",
+					text: "If hero loses all-in and busts this hand, every player contributes 50% of min buy-in for his next buy-in.",
+					image: "images/bonus_first_aid.jpg",
+				},
 
-					// version 2
+				// version 3
 
-					{
-						"name": "Escort",
-						"text": "Before dealing hands, hero can ask to be dealt any one specific card (hero plays with it open face for the rest of the hand).",
-						"image": "images/bonus_escort.jpg",
-					},
-					// {
-					// 	"name": "Sonic",
-					// 	"text": "At the end of the hero's action (if he or she closes the action), hero can pay half of the pot (rounded up) and fast forward hand to the showdown (missing streets are dealt).",
-					// 	"image": "images/bonus_sonic.jpg",
-					// },
-					// {
-					// 	"name": "Strip Dance",
-					// 	"text": "On the flop or the turn (before any action) hero can open one of his cards face up to skip the betting round and go to the next street. (This can be used twice per hand, leaving hero with both cards face up).",
-					// 	"image": "images/bonus_strip_dance.jpg",
-					// },
-					// {
-					// 	"name": "Blackjack 'Hit Me!'",
-					// 	"text": "At the beginning of each street (except preflop) hero can pay half of the pot (rounded up) to recycle any one card in his hand (discarded card is shown).",
-					// 	"image": "images/bonus_blackjack_hit_me.jpg",
-					// },
-					// {
-					// 	"name": "Nostradamus",
-					// 	"text": "At the beginning of the hero's action during the flop or turn, he or she can can pay half of the pot (rounded up) to peek at the next street's card.",
-					// 	"image": "images/bonus_nostradamus.jpg",
-					// },
-					{
-						"name": "First Aid",
-						"text": "If hero loses all-in and busts this hand, every player contributes 50% of min buy-in for his next buy-in.",
-						"image": "images/bonus_first_aid.jpg",
-					},
+				{
+					name: "Blowjob for Crack",
+					text: "Hero can show one card to peek at the next street's card. Can be used only on flop and/or turn (twice for each card).",
+					image: "images/bonus_strip_dance.jpg",
+				},
+			];
 
-					// version 3
+			const MISCS = [
+				// version 1
 
-					{
-						"name": "Blowjob for Crack",
-						"text": "Hero can show one card to peek at the next street's card. Can be used only on flop and/or turn (twice for each card).",
-						"image": "images/bonus_strip_dance.jpg",
-					},
-				];
+				{
+					name: "Bomb Pot",
+					text: "Everybody donates 5 bb to pot. Deal flop. Play!",
+					image: "images/misc_bomb_pot.jpg",
+				},
+				{
+					name: "Big Mac",
+					text: "Play two boards. Each board pays half the pot.",
+					image: "images/misc_big_mac.jpg",
+				},
+				{
+					name: "Nut Low",
+					text: "The worst hand wins (each player constructs the best hand possible from their pocket and community cards, then the worst hand among those wins).",
+					image: "images/misc_nut_low.jpg",
+				},
+				// {
+				// 	name: "Cap",
+				// 	text: "Everybody is capped 20 bb.",
+				// 	image: "images/misc_cap.jpg",
+				// },
 
-			let miscs =
-				[
-					// version 1
+				// version 2
 
-					{
-						"name": "Bomb Pot",
-						"text": "Everybody donates 5 bb to pot. Deal flop. Play!",
-						"image": "images/misc_bomb_pot.jpg",
-					},
-					{
-						"name": "Big Mac",
-						"text": "Play two boards. Each board pays half the pot.",
-						"image": "images/misc_big_mac.jpg",
-					},
-					{
-						"name": "Nut Low",
-						"text": "The worst hand wins (each player constructs the best hand possible from their pocket and community cards, then the worst hand among those wins).",
-						"image": "images/misc_nut_low.jpg",
-					},
-					// { 
-					// 	"name" : "Cap", 
-					// 	"text" : "Everybody is capped 20 bb.", 
-					// 	"image" : "images/misc_cap.jpg",
-					// },
+				{
+					name: "Red Lights District",
+					text: "Everyone is dealt one card face up.",
+					image: "images/misc_red_lights_district.jpg",
+				},
+				{
+					name: "Potter",
+					text: "Forced pot limit: every bet or raise has to be pot size.",
+					image: "images/misc_potter.jpg",
+				},
+				{
+					name: "X-Files",
+					text: "The river card is dealt face down until the showdown.",
+					image: "images/misc_x_files.jpg",
+				},
+				{
+					name: "New York Exchange",
+					text: "After each street is dealt, an auction begins for the street re-deal. Anyone can bid for/against the re-deal. The winner pays to the pot and the street is either kept or re-dealt (if no bids, current street stays).",
+					image: "images/misc_new_york_exchange.jpg",
+				},
+				// {
+				// 	name: "Roulette",
+				// 	text: "Before dealing each street, players in the hand (in order by their position) guess the next card's color: red or black. Wrong guess pays 25% of the pot rounded up. (Since flop has 3 cards: count the dominant color).",
+				// 	image: "images/misc_roulette.jpg",
+				// },
+				// {
+				// 	name: "Future Investment",
+				// 	text: "25% of the pot (rounded up) goes to the next hand.",
+				// 	image: "images/misc_future_investment.jpg",
+				// },
+				{
+					name: "Flip",
+					text: "Everybody goes dark all-in (cap 20bb).",
+					image: "images/misc_flip.jpg",
+				},
+				{
+					name: "Reverse",
+					text: "River is dealt first, then turn, then flop.",
+					image: "images/misc_reverse.jpg",
+				},
 
-					// version 2
+				// version 3
 
-					{
-						"name": "Red Lights District",
-						"text": "Everyone is dealt one card face up.",
-						"image": "images/misc_red_lights_district.jpg",
-					},
-					{
-						"name": "Potter",
-						"text": "Forced pot limit: every bet or raise has to be pot size.",
-						"image": "images/misc_potter.jpg",
-					},
-					{
-						"name": "X-Files",
-						"text": "The river card is dealt face down until the showdown.",
-						"image": "images/misc_x_files.jpg",
-					},
-					{
-						"name": "New York Exchange",
-						"text": "After each street is dealt, an auction begins for the street re-deal. Anyone can bid for/against the re-deal. The winner pays to the pot and the street is either kept or re-dealt (if no bids, current street stays).",
-						"image": "images/misc_new_york_exchange.jpg",
-					},
-					// {
-					// 	"name": "Roulette",
-					// 	"text": "Before dealing each street, players in the hand (in order by their position) guess the next card's color: red of black. Wrong guess pays 25% of the pot rounded up. (Since flop has 3 cards: count the dominant color).",
-					// 	"image": "images/misc_roulette.jpg",
-					// },
-					// {
-					// 	"name": "Future Investment",
-					// 	"text": "25% of the pot (rounded up) goes to the next hand.",
-					// 	"image": "images/misc_future_investment.jpg",
-					// },
-					{
-						"name": "Flip",
-						"text": "Everybody goes dark all-in (cap 20bb).",
-						"image": "images/misc_flip.jpg",
-					},
-					{
-						"name": "Reverse",
-						"text": "River is dealt first, then turn, then flop.",
-						"image": "images/misc_reverse.jpg",
-					},
+				{
+					name: "Olgirdas",
+					text: "Each player donates X bb to Olgirdas's stack. He's a new player who's all-in for the rest of the game until he busts.",
+					image: "images/misc_olgirdas.jpg",
+				},
+				{
+					name: "High Stakes",
+					text: "Blinds increase 5x.",
+					image: "images/misc_high_stakes.jpg",
+				},
+				{
+					name: "Democracy",
+					text: "When the flop is dealt, each player in a hand secretly votes to re-deal the flop (if vote is a tie: result is randomized).",
+					image: "images/misc_democracy.jpg",
+				},
+				{
+					name: "Fastforward",
+					text: "Last betting round is on flop, then turn and river are dealt and showdown is made.",
+					image: "images/misc_fastforward.jpg",
+				},
+				{
+					name: "Autobahn",
+					text: "Instead of playing 3 streets: flop/turn/river, there's only one street: AUTOBAHN, but made out of 8 cards (each player must use both of their pocket cards to construct best 5 card hand).",
+					image: "images/misc_autobahn.jpg",
+				},
+				{
+					name: "Wet Flop",
+					text: "Flop contains 4 cards.",
+					image: "images/misc_wet_flop.jpg",
+				},
+				{
+					name: "Long Cat",
+					text: "After the river, there's an extra street (new card + betting round).",
+					image: "images/misc_long_cat.jpg",
+				},
+				{
+					name: "Short Cat",
+					text: "There is no river street (no river card, no betting round). Showdown happens after the turn.",
+					image: "images/misc_short_cat.jpg",
+				},
+				{
+					name: "Warp Speed",
+					text: "Each player has only 5 seconds to act.",
+					image: "images/misc_warp_speed.jpg",
+				},
+				{
+					name: "Black Pearl",
+					text: "Players cannot look at one of their cards until the river.",
+					image: "images/mic_black_perl.jpg",
+				},
+				{
+					name: "Lemonade Stand",
+					text: "Each player posts 1bb to the pot.",
+					image: "images/misc_lemonde_stand.jpg",
+				},
+				{
+					name: "Clown Circus",
+					text: "If a player wants to bet or raise, he or she rolls a 6-sided dice and the result determines the sizing (% of the pot rounded up): 1 = 25%, 2 = 50%, 3 = 75%, 4 = 100%, 5 = 150%, 6 = 200%.",
+					image: "images/misc_clown_circus.jpg",
+				},
+				{
+					name: "Only Fans",
+					text: "At the beginning of each player's action, he or she may show one card to get the other card re-dealt (discarded card is shown). This can be done only once per player.",
+					image: "images/misc_only_fans.jpg",
+				},
+				{
+					name: "Brothel",
+					text: "Players can show one card to peek at the next street's card. Can be used only on flop and/or turn (twice for each card).",
+					image: "images/misc_brothel.jpg",
+				},
+				{
+					name: "Schizophrenia",
+					text: "Each player is dealt an extra card. At the showdown 1 card is discarded at random.",
+					image: "images/misc_schizophrenia.jpg",
+				},
+				{
+					name: "Dominatrix",
+					text: "Last aggressor becomes button for upcoming streets. If no aggressor was established, normal rules apply.",
+					image: "images/misc_dominatrix.jpg",
+				},
+				{
+					name: "Police",
+					text: "Last aggressor becomes first to act for upcoming streets. If no aggressor was established, normal rules apply.",
+					image: "images/misc_police.jpg",
+				},
+				{
+					name: "Cargo Port",
+					text: "Players can only fold or go all-in. Everyone is capped at 50 bb.",
+					image: "images/misc_cargo_port.jpg",
+				},
+				{
+					name: "Texas Hold'em",
+					text: "",
+					image: "images/misc_texas_holdem.jpg",
+				},
+				{
+					name: "Pot Limit Omaha",
+					text: "",
+					image: "images/misc_pot_limit_omaha.jpg",
+				},
+				{
+					name: "Crazy Pineapple",
+					text: "",
+					image: "images/misc_crazy_pineapple.jpg",
+				},
+			];
 
-					// version 3
+			const POWER_GROUPS = [
+				{ key: "handicap", label: "Handicap", icon: "\u267F", hasPlayer: true, items: HANDICAPS },
+				{ key: "bonus", label: "Bonus", icon: "\uD83D\uDE80", hasPlayer: true, items: BONUSES },
+				{ key: "misc", label: "Table Rule", icon: "\uD83C\uDFB2", hasPlayer: false, items: MISCS },
+			];
 
-					{
-						"name": "Olgirdas",
-						"text": "Each player donates X bb to Olgirdas stack. He's a new player who's all-in for the rest of the game until he busts.",
-						"image": "images/misc_olgirdas.jpg",
-					},
-					{
-						"name": "High Stakes",
-						"text": "Blinds increase 5x.",
-						"image": "images/misc_high_stakes.jpg",
-					},
-					{
-						"name": "Democracy",
-						"text": "When the flop is dealt, each player in a hand secretly votes to re-deal the flop (if vote is a tie: result is randomized).",
-						"image": "images/misc_democracy.jpg",
-					},
-					{
-						"name": "Fastforward",
-						"text": "Last betting round is on flop, then turn and river is dealt and showdown is made.",
-						"image": "images/misc_fastforward.jpg",
-					},
-					{
-						"name": "Autobahn",
-						"text": "Instead of playing 3 streets: flop/turn/river, there's is only one street: AUTOBAHN, but made out of 8 cards (each player must use both of their pocket cards to construct best 5 card hand).",
-						"image": "images/misc_autobahn.jpg",
-					},
-					{
-						"name": "Wet Flop",
-						"text": "Flop contains 4 cards.",
-						"image": "images/misc_wet_flop.jpg",
-					},
-					{
-						"name": "Long Cat",
-						"text": "After the river, there's an extra street (new card + betting round).",
-						"image": "images/misc_long_cat.jpg",
-					},
-					{
-						"name": "Short Cat",
-						"text": "There is no river street (no river card, no betting round). Showdown happens after the turn.",
-						"image": "images/misc_short_cat.jpg",
-					},
-					{
-						"name": "Warp Speed",
-						"text": "Each player has only 5 seconds to act.",
-						"image": "images/misc_warp_speed.jpg",
-					},
-					{
-						"name": "Black Pearl",
-						"text": "Players cannot look at one of their cards until the river.",
-						"image": "images/mic_black_perl.jpg",
-					},
-					{
-						"name": "Lemonade Stand",
-						"text": "Each player posts 1bb to the pot.",
-						"image": "images/misc_lemonde_stand.jpg",
-					},
-					{
-						"name": "Clown Circus",
-						"text": "If a player wants to bet or raise, he or she rolls a 6-sided dice and the result determines the sizing (% of the pot rounded up): 1 = 25%, 2 = 50%, 3 = 75%, 4 = 100%, 5 = 150%, 6 = 200%",
-						"image": "images/misc_clown_circus.jpg",
-					},
-					{
-						"name": "Only Fans",
-						"text": "At the beginning of each player's action, he or she may show one card to get the other card re-dealt (discarded card is shown). This can be done only once per player.",
-						"image": "images/misc_only_fans.jpg",
-					},
-					{
-						"name": "Brothel",
-						"text": "Players can show one card to peek at the next street's card. Can be used only on flop and/or turn (twice for each card).",
-						"image": "images/misc_brothel.jpg",
-					},
-					{
-						"name": "Schizophrenia",
-						"text": "Each player is dealt an extra card. At the showdown 1 card is discarded at random.",
-						"image": "images/misc_schizophrenia.jpg",
-					},
-					{
-						"name": "Dominatrix",
-						"text": "Last aggressor becomes button for upcoming streets. If no aggressor was established, normal rules apply.",
-						"image": "images/misc_dominatrix.jpg",
-					},
-					{
-						"name": "Police",
-						"text": "Last aggressor becomes first to act for upcoming streets. If no aggressor was established, normal rules apply.",
-						"image": "images/misc_police.jpg",
-					},
-					{
-						"name": "Cargo Port",
-						"text": "Players can only fold or go all-in. Everyone is capped at 50 bb.",
-						"image": "images/misc_cargo_port.jpg",
-					},
-					{
-						"name": "Texas Hold'em",
-						"text": "",
-						"image": "images/misc_texas_holdem.jpg",
-					},
-					{
-						"name": "Pot Limit Omaha",
-						"text": "",
-						"image": "images/misc_pot_limit_omaha.jpg",
-					},
-					{
-						"name": "Crazy Pineapple",
-						"text": "",
-						"image": "images/misc_crazy_pineapple.jpg",
-					},
-				];
+			const DEFAULT_WEIGHTS = [0, 0, 100];
+			const DEFAULT_PLAYERS = ["NO_PLAYERS"];
 
-			let powersByGroup =
-				[
-					handicaps,
-					bonuses,
-					miscs,
-				];
+			const els = {
+				buttonRefresh: document.getElementById("buttonRefresh"),
+				resultCard: document.getElementById("resultCard"),
+				cardHeader: document.getElementById("cardHeader"),
+				categoryTag: document.getElementById("categoryTag"),
+				powerName: document.getElementById("powerName"),
+				playerBlock: document.getElementById("playerBlock"),
+				playerName: document.getElementById("playerName"),
+				powerText: document.getElementById("powerText"),
+				powerImage: document.getElementById("powerImage"),
+				metaArgs: document.getElementById("metaArgs"),
+			};
 
-			let powerIndex = getRandomPowerIndex(weights, powersByGroup);
-			let powers = powersByGroup[powerIndex];
-			let power = getRandomPower(powers);
-			let player = getRandomPlayer(players);
-			let powerIcon = getPowerIcon(powerIndex);
+			let rollCount = 0;
 
-			let htmlArgs = "<div style=\"font-size: 10px;color: #cccccc\">players=[" + players + "]&nbsp;weights=[" + weights + "]</div>";
-			let htmlPlayer = "<div style=\"font-size: 50px;font-weight: bold\">" + (powerIndex == 2 ? "" : player) + "</div>";
-			let htmlPowerName = "<div style=\"font-size: 50px;font-weight: bold\">" + powerIcon + "&nbsp;" + power.name.replaceAll(" ", "&nbsp;") + "</div>";
-			let htmlPowerText = "<div style=\"font-size: 40px\">" + power.text + "</div>";
-			let htmlPowerImage = "<div><img src=\"" + power.image + "\" /></div>";
-			//let htmlButtonRefresh = "<button id=\"buttonRefresh\" onClick=\"window.location.reload();\">Randomize</button>";
-			let htmlButtonRefresh = "<button id=\"buttonRefresh\" onClick=\"randomize();\">Randomize</button>";
-
-			let table =
-				"<table>" +
-				"<tr><td colspan=\"2\" style=\"padding: 0px;\">" + htmlArgs + "</td></tr>" +
-				"<tr><td colspan=\"2\" style=\"padding-bottom: 25px;\">" + htmlButtonRefresh + "</td></tr>" +
-				"<tr>" +
-				"<td width=\"50%\" style=\"padding-bottom: 50px;\">" + htmlPowerName + "</td>" +
-				(powerIndex == 2 ? "" : "<td width=\"50%\" style=\"padding-bottom: 50px;\">" + htmlPlayer + "</td>") +
-				"</tr>" +
-				"<tr><td colspan=\"2\" style=\"padding-bottom: 50px;\">" + htmlPowerText + "</td></tr>" +
-				"<tr><td colspan=\"2\">" + htmlPowerImage + "</td></tr>" +
-				"</table>";
-
-			document.body.innerHTML = table;
-		}
-
-		function getRandomPlayer(players) {
-			let value = Math.random();
-			console.log("randomized for player: " + value);
-			return players[Math.floor(value * players.length)];
-		}
-
-		function getRandomPower(powers) {
-			let value = Math.random();
-			console.log("randomized for power: " + value);
-			return powers[Math.floor(value * powers.length)];
-		}
-
-		function getPowerIcon(powerIndex) {
-			switch (powerIndex) {
-				case 0: return "\&#9855;";
-				case 1: return "\&#128640;";
-				case 2: return "\&#127922;";
-				default: return "";
-			}
-		}
-
-		function normalizeWeights(weights) {
-			let weightsSum = 0;
-			for (i = 0; i < weights.length; i++) {
-				weightsSum += weights[i];
-			}
-			let weightsNormalized = new Array(weights.length);
-			for (i = 0; i < weights.length; i++) {
-				weightsNormalized[i] = weights[i] / weightsSum;
-			}
-			return weightsNormalized;
-		}
-
-		function getRandomPowerIndex(weights, powersByGroup) {
-			let weightsNormalized = normalizeWeights(weights);
-			let value = Math.random();
-			console.log("randomized for power type: " + value);
-			let rangeStarts = 0;
-			for (i = 0; i < weightsNormalized.length; i++) {
-				let rangeEnds = rangeStarts + weightsNormalized[i];
-				if (value >= rangeStarts && value < rangeEnds) {
-					return i;
+			function safeDecodeURIComponent(str) {
+				try {
+					return decodeURIComponent(str);
+				} catch (e) {
+					return str;
 				}
-				rangeStarts = rangeEnds;
 			}
-			return -1;
-		}
 
-		function getArgsSeparators() {
-			// [' ', '\\\+', '-', '\\\(', '\\\)', '\\*', '/', ':', '\\\?'];
-			return ['\\\?', '\\\&'];
-		}
-
-		function split(str, separators) {
-			return str.split(new RegExp(separators.join('|'), 'g')).filter(function (el) { return el.length != 0 });
-		}
-
-		function getArgs() {
-			return split(window.location.search, getArgsSeparators());
-		}
-
-		function startsWith(str, word) {
-			return str.lastIndexOf(word, 0) === 0;
-		}
-
-		function getPlayers() {
-			var args = getArgs();
-			for (i = 0; i < args.length; i++) {
-				if (!startsWith(args[i], "players=")) {
-					continue;
+			// Split on both '?' and '&' so htmlpreview.github.io/?https://.../index.html?weights=... URLs work.
+			function getQueryParam(name) {
+				const parts = window.location.search.split(/[?&]/).filter(Boolean);
+				const prefix = name.toLowerCase() + "=";
+				for (let i = 0; i < parts.length; i++) {
+					if (parts[i].toLowerCase().startsWith(prefix)) {
+						return parts[i].slice(prefix.length);
+					}
 				}
-				return split(args[i].substr("players=".length), [',', ';']);
+				return null;
 			}
-			return ["NO_PLAYERS"];
-		}
 
-		function getWeights() {
-			var args = getArgs();
-			for (i = 0; i < args.length; i++) {
-				if (!startsWith(args[i], "weights=")) {
-					continue;
+			function splitParamList(raw) {
+				return raw
+					.split(/[,;]|%3B|%2C/i)
+					.map(function (item) { return safeDecodeURIComponent(item).trim(); })
+					.filter(Boolean);
+			}
+
+			function getPlayers() {
+				const raw = getQueryParam("players");
+				if (raw === null) {
+					return DEFAULT_PLAYERS.slice();
 				}
-				return split(args[i].substr("weights=".length), [',', ';'])
-					.map(function (item) { return parseFloat(item, 10); });
+				const players = splitParamList(raw);
+				return players.length > 0 ? players : DEFAULT_PLAYERS.slice();
 			}
-			return [0, 0, 100];
-		}
 
-		// randomize on space/enter
-		document.addEventListener('keydown', function(event) {
-			if (event.code === 'Space' || event.code === 'Enter' || event.code === 'NumpadEnter') {
-				randomize();
-				event.preventDefault(); // stop the browser from scrolling down on space (the default spacebar behavior)
+			function getWeights(groups) {
+				const raw = getQueryParam("weights");
+				if (raw === null) {
+					return DEFAULT_WEIGHTS.slice(0, groups.length);
+				}
+
+				const parsed = splitParamList(raw)
+					.map(function (item) { return Number(item); });
+
+				const weights = new Array(groups.length).fill(0);
+				for (let i = 0; i < Math.min(parsed.length, groups.length); i++) {
+					const val = parsed[i];
+					weights[i] = (Number.isFinite(val) && val > 0) ? val : 0;
+				}
+
+				const total = weights.reduce(function (sum, w) { return sum + w; }, 0);
+				if (total <= 0) {
+					return DEFAULT_WEIGHTS.slice(0, groups.length);
+				}
+				return weights;
 			}
-		});
 
-		randomize();
+			function getRandomItem(items) {
+				return items[Math.floor(Math.random() * items.length)];
+			}
+
+			function getRandomGroupIndex(weights, groups) {
+				const effectiveWeights = groups.map(function (group, idx) {
+					if (!group || !group.items || group.items.length === 0) {
+						return 0;
+					}
+					const w = weights[idx];
+					return (Number.isFinite(w) && w > 0) ? w : 0;
+				});
+
+				let weightsSum = 0;
+				let lastPositiveIndex = -1;
+				for (let i = 0; i < effectiveWeights.length; i++) {
+					if (effectiveWeights[i] > 0) {
+						weightsSum += effectiveWeights[i];
+						lastPositiveIndex = i;
+					}
+				}
+
+				if (weightsSum <= 0) {
+					return groups.findIndex(function (g) { return g && g.items && g.items.length > 0; });
+				}
+
+				const target = Math.random() * weightsSum;
+				let cumulative = 0;
+				for (let i = 0; i < effectiveWeights.length; i++) {
+					if (effectiveWeights[i] <= 0) {
+						continue;
+					}
+					cumulative += effectiveWeights[i];
+					if (target < cumulative) {
+						return i;
+					}
+				}
+
+				return lastPositiveIndex;
+			}
+
+			function randomize() {
+				const weights = getWeights(POWER_GROUPS);
+				const players = getPlayers();
+				const groupIndex = getRandomGroupIndex(weights, POWER_GROUPS);
+				if (groupIndex < 0) {
+					return;
+				}
+
+				const group = POWER_GROUPS[groupIndex];
+				const power = getRandomItem(group.items);
+				const player = group.hasPlayer ? getRandomItem(players) : "";
+				rollCount += 1;
+
+				console.log("#" + rollCount, group.label, "->", power.name, player ? "(" + player + ")" : "");
+
+				els.resultCard.dataset.group = group.key;
+				els.categoryTag.textContent = group.icon + " " + group.label;
+				els.powerName.textContent = power.name;
+
+				if (group.hasPlayer) {
+					els.cardHeader.classList.add("has-player");
+					els.playerName.textContent = player;
+					els.playerBlock.hidden = false;
+				} else {
+					els.cardHeader.classList.remove("has-player");
+					els.playerName.textContent = "";
+					els.playerBlock.hidden = true;
+				}
+
+				if (power.text) {
+					els.powerText.textContent = power.text;
+					els.powerText.hidden = false;
+				} else {
+					els.powerText.textContent = "";
+					els.powerText.hidden = true;
+				}
+
+				els.powerImage.src = power.image;
+				els.powerImage.alt = power.name;
+
+				els.metaArgs.textContent =
+					"Roll #" + rollCount +
+					" | players=[" + players.join(", ") + "]" +
+					" | weights=[" + weights.join(", ") + "]";
+
+				// Brief visual feedback even if the exact same card rolls twice in a row.
+				els.resultCard.classList.remove("is-rolling");
+				void els.resultCard.offsetWidth;
+				els.resultCard.classList.add("is-rolling");
+			}
+
+			els.buttonRefresh.addEventListener("click", randomize);
+
+			document.addEventListener("keydown", function (event) {
+				if (event.ctrlKey || event.altKey || event.metaKey) {
+					return;
+				}
+				if (event.code === "Space" || event.code === "Enter" || event.code === "NumpadEnter") {
+					if (event.repeat) {
+						event.preventDefault();
+						return;
+					}
+					// A focused button natively fires click on Space/Enter; avoid double-triggering.
+					if (event.target === els.buttonRefresh) {
+						return;
+					}
+					event.preventDefault();
+					randomize();
+				}
+			});
+
+			randomize();
+		})();
 	</script>
-	<div id="main" />
-	<img id="image" />
 </body>
 
 </html>
