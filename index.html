@@ -297,14 +297,20 @@
 		}
 
 		.power-image {
+			--img-max-h: clamp(190px, 42vh, 520px);
+			--img-max-h: clamp(190px, 42dvh, 520px);
 			display: block;
 			max-width: 100%;
-			max-height: clamp(190px, 40dvh, 420px);
+			max-height: var(--img-max-h);
 			width: auto;
 			height: auto;
 			object-fit: contain;
 			border-radius: 10px;
 			box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+		}
+
+		.power-image.is-sized {
+			width: min(100%, calc(var(--img-max-h) * var(--img-ratio)), var(--img-cap-w));
 		}
 
 		.meta {
@@ -347,7 +353,8 @@
 			}
 
 			.power-image {
-				max-height: 52dvh;
+				--img-max-h: 52vh;
+				--img-max-h: 52dvh;
 			}
 		}
 
@@ -1741,6 +1748,24 @@
 				els.metaArgs.textContent = summary;
 			}
 
+			const MAX_IMAGE_SCALE = 2;
+
+			function resetMainImageSizing() {
+				els.powerImage.classList.remove("is-sized");
+				els.powerImage.style.removeProperty("--img-ratio");
+				els.powerImage.style.removeProperty("--img-cap-w");
+			}
+
+			function updateMainImageSizing() {
+				const nw = els.powerImage.naturalWidth;
+				const nh = els.powerImage.naturalHeight;
+				if (nw > 0 && nh > 0) {
+					els.powerImage.style.setProperty("--img-ratio", String(nw / nh));
+					els.powerImage.style.setProperty("--img-cap-w", (nw * MAX_IMAGE_SCALE) + "px");
+					els.powerImage.classList.add("is-sized");
+				}
+			}
+
 			function triggerCardAnimation() {
 				els.resultCard.classList.remove("is-rolling");
 				void els.resultCard.offsetWidth;
@@ -1759,6 +1784,7 @@
 					els.powerText.textContent = "All items are currently disabled. Open Settings to enable at least one item.";
 					els.powerText.hidden = false;
 					els.powerImageWrap.hidden = true;
+					resetMainImageSizing();
 					els.powerImage.removeAttribute("src");
 					els.powerImage.alt = "";
 					updateMetaFooter();
@@ -1798,8 +1824,12 @@
 				}
 
 				els.powerImageWrap.hidden = false;
+				resetMainImageSizing();
 				els.powerImage.src = power.image;
 				els.powerImage.alt = power.name;
+				if (els.powerImage.complete && els.powerImage.naturalWidth > 0) {
+					updateMainImageSizing();
+				}
 
 				updateMetaFooter();
 				triggerCardAnimation();
@@ -2222,6 +2252,7 @@
 
 			/* ---------- Event Wiring ---------- */
 
+			els.powerImage.addEventListener("load", updateMainImageSizing);
 			els.buttonRefresh.addEventListener("click", randomize);
 			els.buttonSettings.addEventListener("click", openSettings);
 			els.buttonCloseSettings.addEventListener("click", closeSettings);
