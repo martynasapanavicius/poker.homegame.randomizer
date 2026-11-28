@@ -173,7 +173,8 @@
 			--accent-text: var(--misc-text);
 		}
 
-		.card[data-group="empty"] {
+		.card[data-group="empty"],
+		.card[data-group="rolling"] {
 			--accent: #64748b;
 			--accent-soft: #f1f5f9;
 			--accent-text: #475569;
@@ -208,6 +209,10 @@
 			align-items: center;
 			justify-items: center;
 			gap: clamp(10px, 1.8vh, 18px);
+		}
+
+		.card-header[hidden] {
+			display: none;
 		}
 
 		.card-header.has-player {
@@ -962,6 +967,190 @@
 			gap: 8px;
 			margin-left: auto;
 		}
+
+		/* Horizontal Reel Spin Animation */
+		.reel-stage {
+			width: 100%;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: clamp(12px, 2vh, 20px);
+			padding: clamp(8px, 2vh, 20px) 0;
+		}
+
+		.reel-stage[hidden] {
+			display: none;
+		}
+
+		.reel-status {
+			font-size: clamp(1.35rem, 3.8vw, 2.35rem);
+			font-weight: 700;
+			line-height: 1.2;
+			min-height: 1.25em;
+			color: var(--muted);
+			transition: color 0.15s ease, transform 0.15s ease;
+		}
+
+		.reel-status.is-locked {
+			color: var(--text);
+			transform: scale(1.04);
+		}
+
+		.reel-viewport {
+			position: relative;
+			width: 100%;
+			overflow: hidden;
+			border-radius: 14px;
+			background-color: var(--surface);
+			border: 2px solid var(--border);
+			padding: clamp(14px, 2.4vh, 22px) 0;
+		}
+
+		.reel-viewport::before,
+		.reel-viewport::after {
+			content: "";
+			position: absolute;
+			top: 0;
+			bottom: 0;
+			width: clamp(24px, 7vw, 72px);
+			z-index: 2;
+			pointer-events: none;
+		}
+
+		.reel-viewport::before {
+			left: 0;
+			background: linear-gradient(to right, var(--surface), rgba(244, 246, 249, 0));
+		}
+
+		.reel-viewport::after {
+			right: 0;
+			background: linear-gradient(to left, var(--surface), rgba(244, 246, 249, 0));
+		}
+
+		.reel-pointer {
+			position: absolute;
+			top: 0;
+			bottom: 0;
+			left: 50%;
+			transform: translateX(-50%);
+			width: 3px;
+			background-color: #f59e0b;
+			box-shadow: 0 0 10px rgba(245, 158, 11, 0.55);
+			z-index: 4;
+			pointer-events: none;
+			transition: background-color 0.15s ease, box-shadow 0.15s ease;
+		}
+
+		.reel-pointer::before,
+		.reel-pointer::after {
+			content: "";
+			position: absolute;
+			left: 50%;
+			transform: translateX(-50%);
+			border-left: 9px solid transparent;
+			border-right: 9px solid transparent;
+		}
+
+		.reel-pointer::before {
+			top: 0;
+			border-top: 11px solid #f59e0b;
+		}
+
+		.reel-pointer::after {
+			bottom: 0;
+			border-bottom: 11px solid #f59e0b;
+		}
+
+		.reel-pointer.is-locked {
+			background-color: var(--accent);
+			box-shadow: 0 0 12px var(--accent);
+		}
+
+		.reel-pointer.is-locked::before {
+			border-top-color: var(--accent);
+		}
+
+		.reel-pointer.is-locked::after {
+			border-bottom-color: var(--accent);
+		}
+
+		.reel-track {
+			display: flex;
+			align-items: stretch;
+			gap: 12px;
+			will-change: transform;
+		}
+
+		.reel-tile {
+			--tile-accent: var(--misc);
+			flex: 0 0 auto;
+			width: clamp(128px, 26vw, 184px);
+			background-color: var(--card-bg);
+			border: 2px solid var(--border);
+			border-top: 4px solid var(--tile-accent);
+			border-radius: 10px;
+			overflow: hidden;
+			box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+			display: flex;
+			flex-direction: column;
+			transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+		}
+
+		.reel-tile[data-group="handicap"] {
+			--tile-accent: var(--handicap);
+		}
+
+		.reel-tile[data-group="bonus"] {
+			--tile-accent: var(--bonus);
+		}
+
+		.reel-tile[data-group="misc"] {
+			--tile-accent: var(--misc);
+		}
+
+		.reel-tile.is-winner {
+			border-color: var(--tile-accent);
+			transform: scale(1.06);
+			box-shadow: 0 0 0 3px var(--tile-accent), 0 8px 20px rgba(15, 23, 42, 0.22);
+			z-index: 3;
+		}
+
+		.reel-tile-img {
+			display: block;
+			width: 100%;
+			height: clamp(86px, 16vw, 124px);
+			object-fit: cover;
+			background-color: #e2e8f0;
+		}
+
+		.reel-tile-name {
+			padding: 6px 8px;
+			font-size: clamp(0.72rem, 1.5vw, 0.86rem);
+			font-weight: 700;
+			color: var(--text);
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			text-align: center;
+		}
+
+		.reel-skip-hint {
+			font-size: 0.78rem;
+			color: var(--muted);
+		}
+
+		.pref-toggle-row {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			padding: 12px;
+			border: 1px solid var(--border);
+			border-radius: 12px;
+			background-color: var(--surface);
+			cursor: pointer;
+			touch-action: manipulation;
+		}
 	</style>
 </head>
 
@@ -978,6 +1167,15 @@
 		</div>
 
 		<section id="resultCard" class="card" aria-live="polite">
+			<div id="reelStage" class="reel-stage" hidden>
+				<div id="reelStatus" class="reel-status">Rolling...</div>
+				<div id="reelViewport" class="reel-viewport">
+					<div id="reelPointer" class="reel-pointer" aria-hidden="true"></div>
+					<div id="reelTrack" class="reel-track"></div>
+				</div>
+				<span class="reel-skip-hint">Tap Randomize again to skip</span>
+			</div>
+
 			<div id="cardHeader" class="card-header">
 				<div class="power-title-group">
 					<h1 id="powerName" class="power-name"></h1>
@@ -1044,6 +1242,22 @@
 							<button class="btn-secondary btn-sm" type="button" data-preset="0,0,100">Table Only (0 / 0 / 100)</button>
 						</div>
 						<p id="weightsWarning" class="helper-warning" hidden></p>
+					</div>
+
+					<div class="settings-section">
+						<div class="section-head">
+							<h3 class="section-title">Animation</h3>
+						</div>
+						<label class="pref-toggle-row">
+							<div class="item-info">
+								<div class="item-name">Spin Animation</div>
+								<div class="item-desc">Scroll memes horizontally (~2s) before locking on the result.</div>
+							</div>
+							<span class="switch">
+								<input id="toggleAnimateRoll" type="checkbox" checked aria-label="Toggle spin animation" />
+								<span class="switch-track"></span>
+							</span>
+						</label>
 					</div>
 				</div>
 
@@ -1507,12 +1721,17 @@
 
 			const DEFAULT_WEIGHTS = [0, 0, 100];
 			const DEFAULT_PLAYERS = ["NO_PLAYERS"];
-			const MANAGED_PARAMS = new Set(["weights", "players", "off"]);
+			const MANAGED_PARAMS = new Set(["weights", "players", "off", "anim"]);
 
 			const els = {
 				buttonRefresh: document.getElementById("buttonRefresh"),
 				buttonSettings: document.getElementById("buttonSettings"),
 				resultCard: document.getElementById("resultCard"),
+				reelStage: document.getElementById("reelStage"),
+				reelStatus: document.getElementById("reelStatus"),
+				reelViewport: document.getElementById("reelViewport"),
+				reelPointer: document.getElementById("reelPointer"),
+				reelTrack: document.getElementById("reelTrack"),
 				cardHeader: document.getElementById("cardHeader"),
 				powerName: document.getElementById("powerName"),
 				playerBlock: document.getElementById("playerBlock"),
@@ -1539,6 +1758,7 @@
 				buttonClearPlayers: document.getElementById("buttonClearPlayers"),
 				weightsList: document.getElementById("weightsList"),
 				weightsWarning: document.getElementById("weightsWarning"),
+				toggleAnimateRoll: document.getElementById("toggleAnimateRoll"),
 
 				itemFilterInput: document.getElementById("itemFilterInput"),
 				buttonEnableAllItems: document.getElementById("buttonEnableAllItems"),
@@ -1550,10 +1770,12 @@
 				players: [],
 				weights: DEFAULT_WEIGHTS.slice(),
 				disabledIds: new Set(),
+				animateRoll: true,
 			};
 
 			let rollCount = 0;
 			let isEmptyResult = false;
+			let activeSpin = null;
 			let copyResetTimer = null;
 			let weightRows = [];
 			let itemControls = [];
@@ -1651,6 +1873,15 @@
 				return disabled;
 			}
 
+			function parseAnimFromUrl() {
+				const raw = getQueryParam("anim");
+				if (raw === null) {
+					return true;
+				}
+				const val = safeDecodeURIComponent(raw).trim().toLowerCase();
+				return !(val === "0" || val === "false" || val === "off" || val === "no");
+			}
+
 			function isDefaultWeights(weights) {
 				if (weights.length !== DEFAULT_WEIGHTS.length) {
 					return false;
@@ -1689,6 +1920,10 @@
 					if (orderedOff.length > 0) {
 						queryParts.push("off=" + orderedOff.join(";"));
 					}
+				}
+
+				if (!state.animateRoll) {
+					queryParts.push("anim=0");
 				}
 
 				if (previewBase) {
@@ -1811,35 +2046,69 @@
 				els.resultCard.classList.add("is-rolling");
 			}
 
-			function randomize() {
-				const groupIndex = getRandomGroupIndex();
-				if (groupIndex < 0) {
-					isEmptyResult = true;
-					els.resultCard.dataset.group = "empty";
-					els.powerName.textContent = "No Enabled Items";
-					els.cardHeader.classList.remove("has-player");
-					els.playerName.textContent = "";
-					els.playerBlock.hidden = true;
-					els.powerText.textContent = "All items are currently disabled. Open Settings to enable at least one item.";
-					els.powerText.hidden = false;
-					els.powerImageWrap.hidden = true;
-					resetMainImageSizing();
-					els.powerImage.removeAttribute("src");
-					els.powerImage.alt = "";
-					updateMetaFooter();
-					triggerCardAnimation();
+			const REEL_TOTAL_TILES = 52;
+			const REEL_WINNER_INDEX = 46;
+			const REEL_SPIN_MS = 1750;
+			const REEL_LOCK_MS = 280;
+
+			function createReelTile(group, power) {
+				const tile = document.createElement("div");
+				tile.className = "reel-tile";
+				tile.dataset.group = group.key;
+
+				const img = document.createElement("img");
+				img.className = "reel-tile-img";
+				img.src = power.image;
+				img.alt = "";
+				img.decoding = "async";
+
+				const name = document.createElement("div");
+				name.className = "reel-tile-name";
+				name.textContent = group.icon + "\u00A0" + power.name;
+
+				tile.appendChild(img);
+				tile.appendChild(name);
+				return tile;
+			}
+
+			function pickDecoyEntry(avoidId) {
+				for (let attempt = 0; attempt < 5; attempt++) {
+					const gIdx = getRandomGroupIndex();
+					if (gIdx < 0) {
+						return null;
+					}
+					const group = POWER_GROUPS[gIdx];
+					const activeItems = getActiveItemsForGroup(group);
+					const power = getRandomItem(activeItems);
+					if (power.id !== avoidId || attempt === 4) {
+						return { group: group, power: power };
+					}
+				}
+				return null;
+			}
+
+			function clearActiveSpinTimers() {
+				if (!activeSpin) {
 					return;
 				}
+				cancelAnimationFrame(activeSpin.rafId);
+				clearTimeout(activeSpin.lockTimer);
+				clearTimeout(activeSpin.finishTimer);
+			}
 
+			function applyRollResult(result) {
 				isEmptyResult = false;
-				const group = POWER_GROUPS[groupIndex];
-				const activeItems = getActiveItemsForGroup(group);
-				const power = getRandomItem(activeItems);
-				const players = getEffectivePlayers();
-				const player = group.hasPlayer ? getRandomItem(players) : "";
 				rollCount += 1;
 
+				const group = result.group;
+				const power = result.power;
+				const player = result.player;
+
 				console.log("#" + rollCount, group.label, "->", power.name, player ? "(" + player + ")" : "");
+
+				els.reelStage.hidden = true;
+				els.reelTrack.textContent = "";
+				els.cardHeader.hidden = false;
 
 				els.resultCard.dataset.group = group.key;
 				els.powerName.textContent = group.icon + "\u00A0" + power.name;
@@ -1872,6 +2141,145 @@
 
 				updateMetaFooter();
 				triggerCardAnimation();
+			}
+
+			function finishActiveSpin() {
+				if (!activeSpin) {
+					return;
+				}
+				const result = activeSpin.result;
+				clearActiveSpinTimers();
+				activeSpin = null;
+				applyRollResult(result);
+			}
+
+			function startSpinAnimation(result) {
+				clearActiveSpinTimers();
+				activeSpin = {
+					result: result,
+					rafId: 0,
+					lockTimer: null,
+					finishTimer: null,
+				};
+
+				els.cardHeader.hidden = true;
+				els.powerText.hidden = true;
+				els.powerImageWrap.hidden = true;
+				els.reelStage.hidden = false;
+
+				els.resultCard.dataset.group = "rolling";
+				els.reelStatus.textContent = "Rolling...";
+				els.reelStatus.classList.remove("is-locked");
+				els.reelPointer.classList.remove("is-locked");
+
+				els.reelTrack.style.transition = "none";
+				els.reelTrack.style.transform = "translate3d(0px, 0, 0)";
+				els.reelTrack.textContent = "";
+
+				const frag = document.createDocumentFragment();
+				let prevId = null;
+				let winnerTile = null;
+
+				for (let i = 0; i < REEL_TOTAL_TILES; i++) {
+					let entry;
+					if (i === REEL_WINNER_INDEX) {
+						entry = { group: result.group, power: result.power };
+					} else {
+						const avoid = i === REEL_WINNER_INDEX - 1 ? result.power.id : prevId;
+						entry = pickDecoyEntry(avoid) || { group: result.group, power: result.power };
+					}
+					const tile = createReelTile(entry.group, entry.power);
+					if (i === REEL_WINNER_INDEX) {
+						winnerTile = tile;
+					}
+					prevId = entry.power.id;
+					frag.appendChild(tile);
+				}
+
+				els.reelTrack.appendChild(frag);
+				void els.reelTrack.offsetWidth;
+
+				const viewportWidth = els.reelViewport.clientWidth;
+				const tileWidth = winnerTile.offsetWidth;
+				const tileCenter = winnerTile.offsetLeft + tileWidth / 2;
+				// Slight random offset inside the winner tile for natural near-miss suspense.
+				const jitter = (Math.random() - 0.5) * tileWidth * 0.54;
+				const targetX = Math.round((viewportWidth / 2) - tileCenter + jitter);
+
+				const currentSpin = activeSpin;
+				currentSpin.rafId = requestAnimationFrame(function () {
+					if (activeSpin !== currentSpin) {
+						return;
+					}
+					els.reelTrack.style.transition = "transform " + REEL_SPIN_MS + "ms cubic-bezier(0.06, 0.82, 0.18, 1)";
+					els.reelTrack.style.transform = "translate3d(" + targetX + "px, 0, 0)";
+				});
+
+				currentSpin.lockTimer = setTimeout(function () {
+					if (activeSpin !== currentSpin) {
+						return;
+					}
+					els.resultCard.dataset.group = result.group.key;
+					els.reelPointer.classList.add("is-locked");
+					els.reelStatus.textContent = result.group.icon + "\u00A0" + result.power.name;
+					els.reelStatus.classList.add("is-locked");
+					winnerTile.classList.add("is-winner");
+
+					currentSpin.finishTimer = setTimeout(function () {
+						if (activeSpin !== currentSpin) {
+							return;
+						}
+						finishActiveSpin();
+					}, REEL_LOCK_MS);
+				}, REEL_SPIN_MS);
+			}
+
+			function randomize(options) {
+				const shouldAnimate = Boolean(options && options.animate);
+				const groupIndex = getRandomGroupIndex();
+				if (groupIndex < 0) {
+					clearActiveSpinTimers();
+					activeSpin = null;
+					isEmptyResult = true;
+					els.reelStage.hidden = true;
+					els.reelTrack.textContent = "";
+					els.cardHeader.hidden = false;
+					els.resultCard.dataset.group = "empty";
+					els.powerName.textContent = "No Enabled Items";
+					els.cardHeader.classList.remove("has-player");
+					els.playerName.textContent = "";
+					els.playerBlock.hidden = true;
+					els.powerText.textContent = "All items are currently disabled. Open Settings to enable at least one item.";
+					els.powerText.hidden = false;
+					els.powerImageWrap.hidden = true;
+					resetMainImageSizing();
+					els.powerImage.removeAttribute("src");
+					els.powerImage.alt = "";
+					updateMetaFooter();
+					triggerCardAnimation();
+					return;
+				}
+
+				const group = POWER_GROUPS[groupIndex];
+				const activeItems = getActiveItemsForGroup(group);
+				const power = getRandomItem(activeItems);
+				const players = getEffectivePlayers();
+				const player = group.hasPlayer ? getRandomItem(players) : "";
+				const result = { group: group, power: power, player: player };
+
+				if (shouldAnimate) {
+					startSpinAnimation(result);
+				} else {
+					applyRollResult(result);
+				}
+			}
+
+			function handleRandomizeRequest() {
+				if (activeSpin) {
+					finishActiveSpin();
+					return;
+				}
+				randomize({ animate: state.animateRoll });
 			}
 
 			/* ---------- Settings UI ---------- */
@@ -2226,8 +2634,10 @@
 			}
 
 			function openSettings() {
+				finishActiveSpin();
 				renderPlayerChips();
 				updateWeightReadouts();
+				els.toggleAnimateRoll.checked = state.animateRoll;
 				updateItemsUi();
 				applyItemFilter();
 				els.settingsModal.hidden = false;
@@ -2247,7 +2657,7 @@
 				// If card was showing the "No Enabled Items" state and items are now enabled (or vice versa), refresh.
 				const totalEnabled = ALL_ITEM_IDS.length - state.disabledIds.size;
 				if ((isEmptyResult && totalEnabled > 0) || (!isEmptyResult && totalEnabled === 0)) {
-					randomize();
+					randomize({ animate: false });
 				}
 				els.buttonRefresh.focus();
 			}
@@ -2292,7 +2702,7 @@
 			/* ---------- Event Wiring ---------- */
 
 			els.powerImage.addEventListener("load", updateMainImageSizing);
-			els.buttonRefresh.addEventListener("click", randomize);
+			els.buttonRefresh.addEventListener("click", handleRandomizeRequest);
 			els.buttonSettings.addEventListener("click", openSettings);
 			els.buttonCloseSettings.addEventListener("click", closeSettings);
 			els.buttonDoneSettings.addEventListener("click", closeSettings);
@@ -2340,6 +2750,11 @@
 				});
 			});
 
+			els.toggleAnimateRoll.addEventListener("change", function () {
+				state.animateRoll = els.toggleAnimateRoll.checked;
+				syncUrlToState();
+			});
+
 			els.itemFilterInput.addEventListener("input", applyItemFilter);
 
 			els.buttonEnableAllItems.addEventListener("click", function () {
@@ -2375,7 +2790,7 @@
 						return;
 					}
 					event.preventDefault();
-					randomize();
+					handleRandomizeRequest();
 				}
 			});
 
@@ -2384,14 +2799,16 @@
 			state.players = parsePlayersFromUrl();
 			state.weights = parseWeightsFromUrl(POWER_GROUPS.length);
 			state.disabledIds = parseDisabledFromUrl();
+			state.animateRoll = parseAnimFromUrl();
 
 			buildWeightControls();
 			buildItemsList();
 			renderPlayerChips();
 			updateWeightReadouts();
+			els.toggleAnimateRoll.checked = state.animateRoll;
 			updateItemsUi();
 
-			randomize();
+			randomize({ animate: false });
 		})();
 	</script>
 </body>
